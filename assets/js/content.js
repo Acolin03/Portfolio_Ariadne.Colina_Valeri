@@ -16,9 +16,8 @@ const SITE = {
   title: "Electrical Engineering Student",
   school: "Tufts University",
   graduation: "B.S. Electrical Engineering, May 2028",
-  gpa: "3.37/4.00",
-  honors: ["SHPE Scholar", "HSF Scholar", "Dean's List (2024 to 2026)", "BEST Scholar", "HIFF Scholar", "QuestBridge Scholar"],
-  coursework: ["Junior Design", "Embedded Systems", "Circuits and Electronics", "Linear Systems", "Modern Physics"],
+  honors: ["SHPE Scholar", "HSF Scholar", "Dean's List (2024 to 2026)", "BEST Scholar", "HIFF Scholar", "QuestBridge Scholar", "Tufts Full-Ride Scholarship"],
+  coursework: ["Robot Design", "Embedded Systems", "Circuits and Electronics", "Linear Systems", "General Physics"],
   tagline: "Electrical engineering student focused on signal processing, embedded systems and machine learning.",
   email: "ariadnecolina@gmail.com",
   schoolEmail: "ariadne.colina_valeri@tufts.edu",
@@ -54,7 +53,7 @@ const SITE = {
       org: "GE Transportation / Wabtec, Erie, PA",
       date: "May 2026 to July 2026",
       points: [
-        "Automated the extraction of locomotive diagnostic data in Python, reducing a process that required a full afternoon to approximately one hour.",
+        "Automated the extraction of locomotive diagnostic data in Python, reducing a process that required a full afternoon to 1hr 36min.",
         "Built a Fault Analysis Module (FAM) from circuit schematics that flags failing parts across 63 locomotive devices.",
         "Conducted forced open and closed fault tests on each device, exposing an FPGA offset that skewed the data differently on each train.",
         "Authored device-specific fault analysis documentation to shorten troubleshooting time on the locomotive."
