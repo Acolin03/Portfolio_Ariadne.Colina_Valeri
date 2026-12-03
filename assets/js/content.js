@@ -344,7 +344,7 @@ const SITE = {
         ]},
         { heading: "How It Works", body: [
           "Calculating the frequency of every note by division required over 250% of the FPGA's space. Since each octave is exactly double the frequency of the one below it and dividing by 2 is equivalent to shifting the bits one place, I calculated one octave by hand and derived the other seven with bit shifts, which brought the design within the chip's capacity.",
-          "Testing with a tuner showed every note playing an octave too low, meaning the clock ran at twice the rate the code assumed, so we rebuilt the 12-note scale for the real clock. The lowest note the design could reach was F#2 (about 92Hz), and widening the counter that holds each note's period extended the range down to 16Hz, completing all 8 octaves.",
+          "Testing with a tuner showed every note playing an octave too low, meaning the clock ran at twice the rate the code assumed, so I rebuilt the 12-note scale for the real clock. The lowest note the design could reach was F#2 (about 92Hz), and widening the counter that holds each note's period extended the range down to 16Hz, completing all 8 octaves.",
           "Chords of more than 2 notes (or any chord in a low octave) turned into static. Plotting C and E summed in octave 3 and octave 7 in Desmos showed the output was not following the summed wave, so I mixed the notes with PWM instead. More PWM bits made chords clearer but quieter, and a 3-bit bus gave the best balance."
         ]},
         { heading: "Result", body: [
