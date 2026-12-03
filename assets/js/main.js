@@ -90,6 +90,7 @@
           <h3>${esc(p.title)}</h3>
           ${keep(p.date) ? `<p class="card-date">${txt(p.date)}</p>` : ""}
           <p>${keep(p.summary) ? txt(p.summary) : ""}</p>
+          ${keep(p.result) ? `<p class="card-result">${txt(p.result)}</p>` : ""}
           <p class="card-foot"><b>View Project</b></p>
         </div>
       </a>`;
@@ -188,7 +189,7 @@
 
     // A section is plain paragraphs, or a picture beside "what was missing" and "what this does".
     const section = (s) => {
-      const words = `<h2>${esc(s.heading)}</h2>
+      const words = `${s.heading ? `<h2>${esc(s.heading)}</h2>` : ""}
           ${keep(s.missing) ? `<p class="pair"><span>The Gap</span>${txt(s.missing)}</p>` : ""}
           ${keep(s.fix) ? `<p class="pair"><span>The Solution</span>${txt(s.fix)}</p>` : ""}
           ${s.body.map((b) => `<p>${txt(b)}</p>`).join("")}`;
