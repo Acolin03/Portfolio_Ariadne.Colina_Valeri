@@ -166,15 +166,32 @@ const SITE = {
       fields: ["Instrument Design"],
       course: "Electronic Musical Instrument Design",
       date: "Fall 2026",
-      summary: "A team of four building an instrument played with the hands and feet, meant to feel like controlling concentrated energy.",
-      tools: ["Max", "Reason (Subtractor, NN-19)", "MIDI", "Arduino", "Flex sensors", "IR distance sensors", "Slide potentiometers", "Laser cutting"],
+      summary: "A gesture-controlled instrument played with the hands and feet, built by a team of four. I built the Max patch and the Reason instruments it plays.",
+      tools: ["Max", "Reason (Subtractor, NN-19)", "MIDI", "Arduino Mega", "Bend sensors", "Time-of-flight distance sensor (I2C)", "Slide potentiometers", "Onshape", "Laser cutting", "3D printing"],
       cover: "card.jpg",
       sections: [
+        { heading: "Challenge", body: [
+          "The Hadouken is named after the Street Fighter move where a player gathers energy in their hands and releases it. Our goal was an instrument that turns that gesture into music and that anyone can play without training."
+        ]},
         { heading: "Hands", body: [
-          "Flex sensors on four fingers of each hand play 8 notes (a full octave). Each thumb presses a button on the pointer knuckle to shift the scale up or down, and IR distance sensors in the wristbands change the LFO intensity as the hands move closer or farther apart."
+          "Bend sensors on the pointer, middle, ring and pinkie fingers of both hands play 8 notes, one per finger. Each thumb presses a button on the pointer finger to move the notes up (right hand) or down (left hand) an octave, and a distance sensor on the palm adds vibrato (an LFO) that grows stronger as the hands move apart."
         ]},
         { heading: "Feet", body: [
-          "A laser-cut floorboard holds three sliders under the left foot for volume, panning and pitch bend, and buttons under the right foot for instrument, octave, mode and sustain. A screen shows the key and the note being played."
+          "A laser-cut plywood footboard holds three slide potentiometers under the left foot for volume, panning and pitch bend, and the pitch bend slider has springs that return it to the center. Seven buttons under the right foot change the instrument, octave and mode, and one works like a piano's sustain pedal."
+        ]},
+        { heading: "My Part: From Sensor Readings to Sound", body: [
+          "The Arduino prints every sensor reading on one line, and my Max patch reads that line 50 times per second and splits it into one value per sensor. Each value then becomes a MIDI message. Bending a finger past a threshold plays a note, and each slider is scaled from its real range (555 to 1007 for volume) into MIDI's 0 to 127. Since a slider rarely rests exactly in the middle, any value from 60 to 68 counts as center for panning and pitch bend.",
+          "The patch also runs the buttons. The seven modes (Ionian through Locrian) are stored in a table, so the same eight fingers can play any of them. Octave changes stay within three octaves of middle C, and switching instruments first turns every note off so none get stuck. The buttons are rate-limited so a single press is not read twice.",
+          "In Reason, four channels hold four instruments with different timbres: a Subtractor synthesizer pad, plus a fretless bass, a vibraphone and an organ on the NN-19 sampler."
+        ]},
+        { heading: "Duplicate Notes", body: [
+          "Sending everything to Reason through one MIDI port made each note also play on whichever track was selected. We split the messages across two ports: one carries notes, sustain, pitch bend and the LFO, and the other is set up as a control surface for panning and volume, so those always control the instrument that is playing."
+        ]},
+        { heading: "Wiring", body: [
+          "I also worked with my team on the wiring. Every part shares the Arduino's 5V and ground, and each bend sensor reads through a voltage divider. A shielded cable runs from the footboard through a box on the player's back up to the hands, held by cable glands that take about 75N of pull before any reaches the wires. The bend sensors kept breaking from soldering heat, so they are now clipped in place instead."
+        ]},
+        { heading: "Next", body: [
+          "We want the bend sensors to send how far a finger bends instead of only on and off, so playing harder sounds different, and the screen to show the instrument, mode and volume from Max. A wireless version is the improvement we want most."
         ]}
       ],
       gallery: [
