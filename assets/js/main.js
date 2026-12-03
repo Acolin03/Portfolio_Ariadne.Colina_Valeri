@@ -138,11 +138,13 @@
       ["Honors", (S.honors || []).map(esc).join(", ")],
       ["Relevant Coursework", (S.coursework || []).map(esc).join(", ")],
       ["Languages", S.languages.map(esc).join(", ")],
+      ["Interests", (S.interests || []).map(esc).join(", ")],
       ...Object.entries(S.skills).map(([group, items]) => [group, list(items, ", ")])
     ].filter(([, text]) => text);
     $("about-facts").innerHTML = facts.map(([label, text]) => `<div class="fact reveal"><h3>${esc(label)}</h3><p>${text}</p></div>`).join("");
 
-    $("contact-note").textContent = S.contactLine || "";
+    if (S.contactLine) $("contact-note").textContent = S.contactLine;
+    else $("contact-note").remove();
     const ways = [
       ["Personal Email", S.email, `mailto:${S.email}`],
       ["Phone", S.phone, S.phone ? `tel:+1${String(S.phone).replace(/\D/g, "")}` : ""],
