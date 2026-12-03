@@ -173,10 +173,10 @@ const SITE = {
         { heading: "Challenge", body: [
           "The Hadouken is named after the Street Fighter move where a player gathers energy in their hands and releases it. Our goal was an instrument that turns that gesture into music and that anyone can play without training."
         ]},
-        { heading: "Hands", body: [
+        { heading: "Hands", image: "sensor-mount.jpg", body: [
           "Bend sensors on the pointer, middle, ring and pinkie fingers of both hands play 8 notes, one per finger. Each thumb presses a button on the pointer finger to move the notes up (right hand) or down (left hand) an octave, and a distance sensor on the palm adds vibrato (an LFO) that grows stronger as the hands move apart."
         ]},
-        { heading: "Feet", body: [
+        { heading: "Feet", image: "footboard-cad.jpg", body: [
           "A laser-cut plywood footboard holds three slide potentiometers under the left foot for volume, panning and pitch bend, and the pitch bend slider has springs that return it to the center. Seven buttons under the right foot change the instrument, octave and mode, and one works like a piano's sustain pedal."
         ]},
         { heading: "My Part: From Sensor Readings to Sound", body: [
@@ -187,7 +187,7 @@ const SITE = {
         { heading: "Duplicate Notes", body: [
           "Sending everything to Reason through one MIDI port made each note also play on whichever track was selected. We split the messages across two ports: one carries notes, sustain, pitch bend and the LFO, and the other is set up as a control surface for panning and volume, so those always control the instrument that is playing."
         ]},
-        { heading: "Wiring", body: [
+        { heading: "Wiring", image: "wiring-box.jpg", body: [
           "I also worked with my team on the wiring. Every part shares the Arduino's 5V and ground, and each bend sensor reads through a voltage divider. A shielded cable runs from the footboard through a box on the player's back up to the hands, held by cable glands that take about 75N of pull before any reaches the wires. The bend sensors kept breaking from soldering heat, so they are now clipped in place instead."
         ]},
         { heading: "Next", body: [
@@ -195,10 +195,10 @@ const SITE = {
         ]}
       ],
       gallery: [
-        { type: "image", src: "floorboard.jpg", caption: "The laser-cut floorboard with its buttons, slider slots and screen opening." },
-        { type: "image", src: "sketch.jpg", caption: "Our first sketch of the hands and the floorboard." },
-        { type: "image", src: "max-arpeggiator.jpg", caption: "A list arpeggiator in Max, taking notes from an MPK225 keyboard and sending them to Reason." },
-        { type: "image", src: "reason.jpg", caption: "Reason's Subtractor synthesizer and NN-19 sampler, the instruments the notes play on." }
+        { type: "image", src: "assembled.jpg", wide: true, caption: "The assembled footboard, with the hand sensors on the table behind it." },
+        { type: "image", src: "sketch.jpg", caption: "Our sketch of the player, the hand sensors and the footboard." },
+        { type: "image", src: "reason.jpg", caption: "Reason's Subtractor synthesizer and NN-19 sampler, the instruments the notes play on." },
+        { type: "image", src: "schematic.jpg", wide: true, caption: "The full circuit: bend sensors, slide potentiometers, buttons, the distance sensor and the screen, all wired to an Arduino Mega." }
       ],
       links: []
     },
