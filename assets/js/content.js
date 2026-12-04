@@ -195,9 +195,23 @@ const SITE = {
       status: "In progress",
       featured: true,
       title: "Cova",
-      fields: [],
-      tools: [],
-      sections: [],
+      fields: ["Signal Processing"],
+      course: "Personal project",
+      date: "Oct. 2026 to Present",
+      summary: "A phone app that measures which colors suit you, so you stop guessing what to wear.",
+      result: "The color test runs on the phone and is next tested in real rooms.",
+      tools: ["Python", "JavaScript", "Firebase"],
+      sections: [
+        { heading: "Goal", body: [
+          "Apps that read your colors from a selfie measure skin about 7.6 color steps away from a lab instrument, so most of the color seasons they give are wrong. Cova has to measure skin, hair and eye color accurately in any room and for every skin tone."
+        ]},
+        { heading: "How It Works", body: [
+          "Cova reads skin, hair and eye color with the phone and turns them into a profile of the colors that suit you."
+        ]},
+        { heading: "Result So Far", body: [
+          "In a simulation of 4,000 people built from 100 real skin measurements, a reading error of 2 gave the wrong season 22% of the time, which shows how accurate the reading has to be. The color test now runs on the phone, and next I test it in different rooms, aiming for an error under 0.5."
+        ]}
+      ],
       gallery: [],
       links: []
     },
