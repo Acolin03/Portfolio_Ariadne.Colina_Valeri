@@ -120,17 +120,6 @@ const SITE = {
      ------------------------------------------------------------------- */
   projects: [
     {
-      id: "cova",
-      status: "In progress",
-      featured: true,
-      title: "Cova",
-      fields: [],
-      tools: [],
-      sections: [],
-      gallery: [],
-      links: []
-    },
-    {
       id: "slam-robot",
       status: "In progress",
       featured: true,
@@ -199,6 +188,17 @@ const SITE = {
         { type: "image", src: "reason.jpg", caption: "Reason's Subtractor synthesizer and NN-19 sampler, the instruments the notes play on." },
         { type: "image", src: "schematic.jpg", wide: true, caption: "The full circuit: bend sensors, slide potentiometers, buttons, the distance sensor and the screen, all wired to an Arduino Mega." }
       ],
+      links: []
+    },
+    {
+      id: "cova",
+      status: "In progress",
+      featured: true,
+      title: "Cova",
+      fields: [],
+      tools: [],
+      sections: [],
+      gallery: [],
       links: []
     },
     {
