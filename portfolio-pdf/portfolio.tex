@@ -190,7 +190,7 @@
 \end{center}
 \vspace{0.12in}
 \begin{minipage}[c]{0.62\textwidth}\centering\fontsize{14}{22}\selectfont
-  Hi! My name is Ariadne, and I'm a Junior studying Electrical Engineering at Tufts University. I have experience in signal processing, embedded systems and machine learning, from restoring RF signals with a Wiener filter to building a real-time audio effects board and an autonomous robot. I'm looking for internships in those fields.
+  I am a Junior studying Electrical Engineering at Tufts University, focused on signal processing, embedded systems and machine learning. My projects range from audio hardware and musical instruments to control systems, robotics and machine learning research. I have also interned as a Control Systems Engineer at GE Transportation / Wabtec and researched RRAM memory at the Tufts Emerging Circuits and Systems Lab.
 \end{minipage}\hfill
 \begin{minipage}[c]{0.34\textwidth}\centering
   \includegraphics[width=2.2in]{profile-round.png}\par
@@ -204,10 +204,9 @@
 {\centering{\small\bfseries\color{blue}SELECTED PROJECTS}\par}
 \vspace{0.1in}
 \thumb{ladybug-body.png}{Autonomous Robot}{1}\hfill
-\thumb{uav-controllers.png}{UAV Pitch Control}{2}\hfill
-\thumb{dj-circuit.png}{DJ Board on an STM32}{3}\hfill
-\thumb{rram-pareto.png}{CTGAN for RRAM}{4}\hfill
-\thumb{fpga-board.png}{FPGA Synthesizer}{5}
+\thumb{midi-assembled.jpg}{Hadouken MIDI Instrument}{2}\hfill
+\thumb{uav-controllers.png}{UAV Pitch Control}{3}\hfill
+\thumb{fpga-board.png}{FPGA Synthesizer}{4}
 
 % =====================================================================
 %  PROJECTS, newest first
@@ -222,45 +221,33 @@
   {robot.jpg}{The robot so far, wired on a breadboard around the ESP32}
   {ladybug-body.png}{The ladybug body the robot will be assembled in}
 
-\projectthree{2}
+\projectfour{2}
+  {Hadouken MIDI Instrument}
+  {In progress \textbar{} Electronic Musical Instrument Design \textbar{} Fall 2026}
+  {\challenge{The Hadouken is named after the Street Fighter move where a player gathers energy in their hands and releases it. The instrument has to turn that gesture into music that anyone can play without training.}
+   \sofar{Bend sensors on four fingers of each hand play 8 notes, a distance sensor on the palm adds vibrato as the hands move apart, and a footboard holds sliders for volume, panning and pitch bend plus buttons for the instrument, octave and mode. My Max patch reads the Arduino's sensor readings 50 times per second and turns each one into a MIDI message, and Reason plays them on 4 instruments. Sending everything through one MIDI port made each note also play on the selected track, so the messages are split across two ports. The first version plays 8 notes in all 7 modes, across three octaves above and below middle C.}
+   \upnext{Making the bend sensors send how far a finger bends so playing harder sounds different, showing the instrument, mode and volume on the screen, and a wireless version.}\label{p2}}
+  {midi-assembled.jpg}{The assembled footboard, with the hand sensors behind it}
+  {midi-footboard-cad.jpg}{The footboard in CAD}
+  {midi-sketch.jpg}{Our sketch of the player, the hand sensors and the footboard}
+  {midi-wiring-box.jpg}{The wiring box on the player's back}
+
+\projectthree{3}
   {UAV Pitch Control and RF Signal Restoration}
   {Linear Systems \textbar{} Jan. 2026 to May 2026}
   {\challenge{The UAV has to stay level while it collects RF signals, and the signals blurred by its shaking have to be restored.}
    \approach{Routh-Hurwitz analysis proved that P and PI controllers can never keep the UAV stable, so the design needed a full PID controller. To find the best PID settings, I tested 15,625 combinations of gains. With the controller in place, I restored a blurred RF signal using a Wiener filter in MATLAB. Connecting the two parts showed that the longer the controller takes to settle, the longer the signal stays blurred.}
-   \outcome{The PID controller rises in 52ms with only 2.6\% overshoot and an 88.3$^\circ$ phase margin. The Wiener filter cut the error by 77\% compared with a direct inverse, and a controller that settles in 2s instead of 0.5s makes the recovery 1.5$\times$ worse.}\label{p2}}
+   \outcome{The PID controller rises in 52ms with only 2.6\% overshoot and an 88.3$^\circ$ phase margin. The Wiener filter cut the error by 77\% compared with a direct inverse, and a controller that settles in 2s instead of 0.5s makes the recovery 1.5$\times$ worse.}\label{p3}}
   {uav-controllers.png}{P, PI, PD and PID controllers}
   {cost-map.png}{Cost of each gain pair; the star is the optimum}
   {uav-wiener.png}{Wiener filter error (left) and the restored RF signal over the original (right)}
 
-\renewcommand{\projectfourextra}{\par\vspace{10pt}\centering\djchain}
-\projectfour{3}
-  {DJ Board on an STM32\par\vspace{4pt}{\fontsize{15}{19}\selectfont\mdseries\color{sub}(Audio Recorder and Effects Processor)}}
-  {Embedded Systems \textbar{} Jan. 2026 to May 2026}
-  {\challenge{The board has to record sound and play it back in real time with 7 effects (echo, reverse, speed, loop size, pitch up, pitch down, volume), all within the STM32's 64KB of on-chip memory.}
-   \approach{Recording at 8kHz left room for only 2 seconds of audio, so I lowered the sample rate to 4kHz to store 5 seconds. Since every effect depends on a clean recording, the main problem to solve was that playback came out with a high-pitched hiss and clicks. To fix the hiss, I wrote a state machine driven by a 4kHz timer interrupt so every sample is recorded and played at the same rate, and lengthened the ADC sampling time to 12.5 cycles so each microphone reading has time to settle. The clicks came from sudden jumps in the speaker signal, so I held the speaker at mid-rail (its resting level) between clips and faded each clip in and out over 256 samples (64ms).}
-   \outcome{The board records 5 seconds of 12-bit audio in a 40KB buffer, plays all 7 effects, and its playback matched the original recording on the oscilloscope.}\label{p3}}
-  {dj-circuit.png}{The board}
-  {dj-hardware.png}{Hardware: wiring diagram}
-  {dj-software.png}{Software: the state machine}
-  {dj-scope.png}{Oscilloscope captures of the effects}
-\renewcommand{\projectfourextra}{}
-
-\projectthree{4}
-  {CTGAN Design Discovery for RRAM}
-  {Tufts Emerging Circuits and Systems Lab \textbar{} Sept. 2025 to April 2026}
-  {\challenge{The project tests whether a more aggressive AI model can find better RRAM memory designs than a published framework, without inventing designs that cannot physically exist.}
-   \approach{The published framework used a CVAE, an AI model that averages its training data. Averaging hides the unusual designs where the best performance is, so I replaced it with a CTGAN, a model that searches those unusual designs more aggressively. To keep the CTGAN from inventing designs that cannot physically exist, I used the framework's physics model (PINN) to reject them. The CTGAN failed with 500 training samples and was still noisy with 2,500, so I grew the data to 5,000, where it worked for all 3 materials (Al\textsubscript{2}O\textsubscript{3}, HfO\textsubscript{2} and TiO\textsubscript{2}).}
-   \outcome{My best Al\textsubscript{2}O\textsubscript{3} design lasted 25\% longer than the published one (4.84 billion cycles against 3.85 billion) and used 11\% less energy, though it switched a little slower (6.57ns against 4.07ns).}\label{p4}}
-  {rram-baseline.png}{Published CVAE results}
-  {rram-pareto.png}{My CTGAN with 5,000 samples}
-  {rram-evolution.png}{The CTGAN with 500 samples (left) and 2,500 (right)}
-
-\projectfour{5}
+\projectfour{4}
   {FPGA Audio Synthesizer}
   {Digital Logic Circuits \textbar{} Sept. 2025 to Dec. 2025}
   {\challenge{The synthesizer has to play notes and chords from a MIDI keyboard across 8 octaves on an FPGA.}
    \approach{Calculating every note by division required over 250\% of the FPGA's resources. Since each octave doubles the frequency and dividing by 2 is equivalent to a bit shift, I calculated one octave by hand and derived the remaining seven with bit shifts, which brought the design within the chip's capacity. Testing with a tuner showed every note an octave too low, meaning the clock ran at twice the rate the code assumed, so I rebuilt the scale for the real clock. Widening the counter that holds each note's period extended the range below 92Hz down to 16Hz. Chords of more than 2 notes (or in low octaves) turned into static; plotting them in Desmos showed the output was not following the summed wave, so I mixed the notes with PWM on a 3-bit bus, which gave the best balance of volume and clarity.}
-   \outcome{The keyboard plays all 12 notes across 8 octaves (16Hz to 8kHz), chords of 5 to 6 notes in the lowest octave, and every note at once in the highest.}\label{p5}}
+   \outcome{The keyboard plays all 12 notes across 8 octaves (16Hz to 8kHz), chords of 5 to 6 notes in the lowest octave, and every note at once in the highest.}\label{p4}}
   {fpga-board.png}{The complete board}
   {fpga-octaves.png}{The switch that selects the octave}
   {fpga-chord-high.png}{C + E summed in octave 7 (red)}
