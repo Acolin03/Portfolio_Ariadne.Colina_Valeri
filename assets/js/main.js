@@ -209,9 +209,9 @@
         ${keep(p.summary) ? `<p class="lead">${txt(p.summary)}</p>` : ""}
         ${links.length ? `<div class="btn-row">${links.map((l) => `<a class="btn" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join("")}</div>` : ""}
       </div>
-      <dl class="facts panel">
+      ${(p.tools || []).length ? `<dl class="facts panel">
         <div><dt>Tools</dt><dd>${list(p.tools, ", ")}</dd></div>
-      </dl>
+      </dl>` : ""}
       ${gallery ? `<div class="gallery">${gallery}</div>` : cover}
       ${sections.map(section).join("")}
     `;

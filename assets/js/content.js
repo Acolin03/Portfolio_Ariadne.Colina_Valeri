@@ -120,6 +120,17 @@ const SITE = {
      ------------------------------------------------------------------- */
   projects: [
     {
+      id: "cova",
+      status: "In progress",
+      featured: true,
+      title: "Cova",
+      fields: [],
+      tools: [],
+      sections: [],
+      gallery: [],
+      links: []
+    },
+    {
       id: "slam-robot",
       status: "In progress",
       featured: true,
@@ -192,12 +203,11 @@ const SITE = {
     },
     {
       id: "astrolabe",
-      status: "In progress",
       featured: true,
       title: "Astrolabe App",
       fields: ["Software"],
       course: "Personal project",
-      date: "Aug. 2026 to Present",
+      date: "Aug. 2026 to Dec. 2026",
       summary: "An app I built to stay organized without spending more time planning than doing.",
       result: "Live at myastrolabe.web.app, syncing through Firebase in five languages.",
       tools: ["JavaScript", "HTML and CSS", "Firebase", "Google Calendar sync"],
@@ -218,7 +228,7 @@ const SITE = {
         { heading: "Plan My Week", image: "planweek.png",
           missing: "Other apps only know due dates, not when the work will actually get done.",
           fix: "You pick a task, and the app finds a free hour in your real schedule before it is due. Only the times you say yes to go on the calendar." },
-        { heading: "Result So Far", body: [
+        { heading: "Result", body: [
           "Astrolabe is live at myastrolabe.web.app. It syncs across devices through Firebase, can be end-to-end encrypted and works in five languages."
         ]}
       ],
