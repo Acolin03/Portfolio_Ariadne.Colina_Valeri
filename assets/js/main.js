@@ -72,7 +72,7 @@
   /* ---------------- Home page ---------------- */
   if ($("project-grid")) {
     document.title = `${S.name} | ${S.title}`;
-    $("hero-kicker").textContent = `${S.title} · ${S.school}`;
+    $("hero-kicker").textContent = `${S.title} · ${S.school} · May 2028`;
     $("hero-name").textContent = S.name;
     $("hero-tagline").innerHTML = keep(S.tagline) ? txt(S.tagline) : "";
     $("hero-tagline").hidden = !keep(S.tagline);
@@ -134,7 +134,6 @@
 
     $("about-text").innerHTML = S.about.filter(keep).map((p) => `<p>${txt(p)}</p>`).join("");
     const facts = [
-      ["Education", esc(`${S.school}, ${S.graduation}`) + (S.gpa ? `<br>GPA: ${esc(S.gpa)}` : "")],
       ["Honors", (S.honors || []).map(esc).join(", ")],
       ["Relevant Coursework", (S.coursework || []).map(esc).join(", ")],
       ["Languages", S.languages.map(esc).join(", ")],
