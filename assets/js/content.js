@@ -171,15 +171,15 @@ const SITE = {
         { heading: "How It Works", image: "footboard-cad.jpg", body: [
           "Bend sensors on four fingers of each hand play 8 notes, one per finger, and a button under each thumb moves them up or down an octave. A distance sensor on the palm adds vibrato (an LFO) that grows stronger as the hands move apart. Under the feet, a laser-cut footboard holds three slide potentiometers for volume, panning and pitch bend, plus seven buttons that change the instrument, octave and mode or hold notes like a piano's sustain pedal."
         ]},
-        { body: [
-          "The Arduino prints every sensor reading on one line, and my Max patch reads that line 50 times per second and turns each value into a MIDI message. Bending a finger past a threshold plays a note, and each slider is scaled from its real range into MIDI's 0 to 127, with any value from 60 to 68 counted as center since a slider rarely rests exactly in the middle. Reason then plays the notes on four instruments with different timbres (a Subtractor synthesizer pad, plus a fretless bass, a vibraphone and an organ on the NN-19 sampler).",
-          "Sending everything through one MIDI port made each note also play on whichever track was selected, so the messages are split across two ports, with panning and volume on their own port so they always control the instrument that is playing."
+        { image: "max-patch.jpg", body: [
+          "The Arduino prints every sensor reading on one line, and my Max patch reads that line 50 times per second and turns each value into a MIDI message. Bending a finger past a threshold plays a note, and how far it bends sets how hard the note plays (MIDI velocity 30 to 127), and each slider is scaled from its real range into MIDI's 0 to 127, with any value from 60 to 68 counted as center since a slider rarely rests exactly in the middle. Reason then plays the notes on four instruments with different timbres (a Subtractor synthesizer pad, plus a fretless bass, a vibraphone and an organ on the NN-19 sampler).",
+          "Sending everything through one MIDI port made each note also play on whichever track was selected, so the messages are split across two ports, with panning and volume on their own port so they always control the instrument that is playing. Two more buttons shift every note through all 12 keys, starting at middle C, and before the instrument or key changes, the patch turns off any notes still playing so none get stuck. The patch also sends the mode, octave, instrument and key to the screen."
         ]},
         { image: "wiring-box.jpg", body: [
           "I also worked with my team on the wiring. A shielded cable runs from the footboard through a box on the player's back up to the hands, held by cable glands that take about 75N of pull before any reaches the wires. The bend sensors kept breaking from soldering heat, so they are now clipped in place instead."
         ]},
         { heading: "Result So Far", body: [
-          "The first version plays 8 notes in any of the 7 modes (Ionian through Locrian), across three octaves above and below middle C, on 4 instruments. Next, we want the bend sensors to send how far a finger bends so playing harder sounds different, the screen to show the instrument, mode and volume, and a wireless version."
+          "The first version plays 8 notes in any of the 7 modes (Ionian through Locrian) and all 12 keys, across three octaves above and below middle C, on 4 instruments. Next, we want a wireless version."
         ]}
       ],
       gallery: [
