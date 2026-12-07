@@ -162,6 +162,8 @@
     \includegraphics[width=0.8\linewidth]{#5}\par\vspace{3pt}{\small\color{sub}#6}\end{minipage}}
 
 % The three parts of every project.
+\newcommand{\ar}{\,$\rightarrow$\,}
+\newcommand{\system}[2]{{\small\bfseries\color{blue}THE WHOLE SYSTEM}\par\vspace{2pt}\textbf{#1}\par\vspace{3pt}#2\par\vspace{9pt}}
 \newcommand{\challenge}[1]{{\small\bfseries\color{blue}THE CHALLENGE}\par\vspace{2pt}#1\par\vspace{9pt}}
 \newcommand{\approach}[1]{{\small\bfseries\color{blue}WHAT I DID}\par\vspace{2pt}#1\par\vspace{9pt}}
 \newcommand{\outcome}[1]{{\small\bfseries\color{blue}THE RESULT}\par\vspace{2pt}\textbf{#1}\par}
@@ -215,18 +217,18 @@
 \projectside{1}
   {Autonomous ESP32 Robot}
   {In progress \textbar{} Junior Design \textbar{} Sept. 2026 to Present}
-  {\challenge{The robot has to follow a colored lane and avoid obstacles with no one controlling it, and accept commands only from our own team.}
-   \sofar{I built a 7-state state machine on the ESP32 that authenticates every websocket command with our team key. For obstacles, an IR LED and photodetector measure reflected light, and I subtract the room's background light from each reading. Now I'm building the lane color sensing. Colored LEDs light the track, and the robot compares their reflections to tell black, yellow, red and blue apart.}
-   \upnext{Assembling the robot on a custom ESP32 PCB inside the ladybug body (now modeled in SolidWorks), then programming lane following. For the go-beyond part, sound will control its movements, with volume and certain notes each doing something different.}\label{p1}}
+  {\system{Team command (with our key)\ar ESP32 state machine\ar IR obstacle check + color lane check\ar motors}{The robot drives itself, so every move depends on things it can trust.}
+   \sofar{Commands only count if they carry our team key, and a 7-state state machine decides what the robot does. For obstacles, an IR LED shines forward and a sensor measures what bounces back. Reading once with the LED on and once with it off, then subtracting, takes out the room light. It stops only when the reading rises 6 standard deviations above normal (6 times its usual jumping around). For the lane, colored LEDs light the track, and the reflections tell black, yellow, red and blue apart.}
+   \upnext{Ladybug body (SolidWorks)\ar custom ESP32 PCB\ar lane following\ar sound control (volume and notes move the robot)}\label{p1}}
   {robot.jpg}{The robot so far, wired on a breadboard around the ESP32}
   {ladybug-body.png}{The ladybug body the robot will be assembled in}
 
 \projectfour{2}
   {Hadouken MIDI Instrument}
   {In progress \textbar{} Electronic Musical Instrument Design \textbar{} Fall 2026}
-  {\challenge{The Hadouken is named after the Street Fighter move where a player gathers energy in their hands and releases it. The instrument has to turn that gesture into music that anyone can play without training.}
-   \sofar{Bend sensors on four fingers of each hand play 8 notes, a distance sensor on the palm adds vibrato as the hands move apart, and a footboard holds sliders for volume, panning and pitch bend plus buttons for the instrument, octave and mode. My Max patch reads the Arduino's sensor readings 50 times per second and turns each one into a MIDI message, and Reason plays them on 4 instruments. Sending everything through one MIDI port made each note also play on the selected track, so the messages are split across two ports. The first version plays 8 notes in all 7 modes, across three octaves above and below middle C.}
-   \upnext{Making the bend sensors send how far a finger bends so playing harder sounds different, showing the instrument, mode and volume on the screen, and a wireless version.}\label{p2}}
+  {\system{Hand and foot sensors\ar Arduino Mega\ar my Max patch\ar MIDI\ar Reason instruments\ar sound}{The Hadouken is the Street Fighter move where a player gathers energy in their hands and releases it. We turned it into an instrument anyone can play without training.}
+   \sofar{Fingers play 8 notes, moving the hands apart adds vibrato (a wobble in pitch), and the feet control volume, panning, pitch bend, instrument, octave and mode. My Max patch reads the sensors 50 times a second and turns them into MIDI (the numbers from 0 to 127 that instruments understand), and how far a finger bends sets how hard the note plays. Splitting MIDI across two ports stopped notes playing twice, and turning off every note before a change stopped stuck notes. The first version plays 8 notes in 7 modes and 12 keys on 4 instruments.}
+   \upnext{A wireless version.}\label{p2}}
   {midi-assembled.jpg}{The assembled footboard, with the hand sensors behind it}
   {midi-footboard-cad.jpg}{The footboard in CAD}
   {midi-sketch.jpg}{Our sketch of the player, the hand sensors and the footboard}
@@ -235,9 +237,9 @@
 \projectthree{3}
   {UAV Pitch Control and RF Signal Restoration}
   {Linear Systems \textbar{} Jan. 2026 to May 2026}
-  {\challenge{The UAV has to stay level while it collects RF signals, and the signals blurred by its shaking have to be restored.}
-   \approach{Routh-Hurwitz analysis proved that P and PI controllers can never keep the UAV stable, so the design needed a full PID controller. To find the best PID settings, I tested 15,625 combinations of gains. With the controller in place, I restored a blurred RF signal using a Wiener filter in MATLAB. Connecting the two parts showed that the longer the controller takes to settle, the longer the signal stays blurred.}
-   \outcome{The PID controller rises in 52ms with only 2.6\% overshoot and an 88.3$^\circ$ phase margin. The Wiener filter cut the error by 77\% compared with a direct inverse, and a controller that settles in 2s instead of 0.5s makes the recovery 1.5$\times$ worse.}\label{p3}}
+  {\system{PID steadies the UAV\ar shorter wobble\ar less blur on the RF (radio) signal\ar Wiener filter un-blurs it}{When the drone wobbles, its antenna smears the signal the way a shaky camera blurs a photo.}
+   \approach{A PID controller keeps pushing the drone back to level. Routh-Hurwitz analysis (a test of whether a system settles or runs away) proved P and PI alone never settle, so it needed all three. I tested 15,625 combinations of how hard each part pushes. To un-blur, dividing by the blur fails: the blur is almost 0 at some frequencies, which makes the noise huge. The Wiener filter adds a small number to the bottom so it never divides by 0.}
+   \outcome{The PID controller rises in 52ms with only 2.6\% overshoot. The Wiener filter cut the error 77\% compared with dividing directly, and a controller that settles in 2s instead of 0.5s makes the recovery 1.5$\times$ worse.}\label{p3}}
   {uav-controllers.png}{P, PI, PD and PID controllers}
   {cost-map.png}{Cost of each gain pair; the star is the optimum}
   {uav-wiener.png}{Wiener filter error (left) and the restored RF signal over the original (right)}
@@ -245,9 +247,9 @@
 \projectfour{4}
   {FPGA Audio Synthesizer}
   {Digital Logic Circuits \textbar{} Sept. 2025 to Dec. 2025}
-  {\challenge{The synthesizer has to play notes and chords from a MIDI keyboard across 8 octaves on an FPGA.}
-   \approach{Calculating every note by division required over 250\% of the FPGA's resources. Since each octave doubles the frequency and dividing by 2 is equivalent to a bit shift, I calculated one octave by hand and derived the remaining seven with bit shifts, which brought the design within the chip's capacity. Testing with a tuner showed every note an octave too low, meaning the clock ran at twice the rate the code assumed, so I rebuilt the scale for the real clock. Widening the counter that holds each note's period extended the range below 92Hz down to 16Hz. Chords of more than 2 notes (or in low octaves) turned into static; plotting them in Desmos showed the output was not following the summed wave, so I mixed the notes with PWM on a 3-bit bus, which gave the best balance of volume and clarity.}
-   \outcome{The keyboard plays all 12 notes across 8 octaves (16Hz to 8kHz), chords of 5 to 6 notes in the lowest octave, and every note at once in the highest.}\label{p4}}
+  {\system{Keyboard notes + octave switch\ar FPGA (clock)\ar 12 note frequencies\ar PWM mixer\ar speaker}{Every sound is made from timing: a note is a count of clock ticks, and fewer ticks per wave means a higher note.}
+   \approach{One octave up is half the ticks. Division filled over 250\% of the chip, so I wrote one octave by hand and made the other seven with bit shifts: in binary, crossing off the last digit divides by 2, and it costs the chip nothing. A pin can only be on or off, so chords turned into static. PWM (pulse width modulation) fakes the in-between levels by switching the pin very fast. A tuner showed every note an octave too low, so I rebuilt the scale for the real clock, and widening the tick counter reached down to 16Hz.}
+   \outcome{All 12 notes across 8 octaves (16Hz to 8kHz), chords of 5 to 6 notes in the lowest octave, and every note at once in the highest.}\label{p4}}
   {fpga-board.png}{The complete board}
   {fpga-octaves.png}{The switch that selects the octave}
   {fpga-chord-high.png}{C + E summed in octave 7 (red)}
