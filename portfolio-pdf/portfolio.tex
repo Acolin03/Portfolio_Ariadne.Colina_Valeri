@@ -210,7 +210,8 @@
 \thumb{ladybug-body.png}{Autonomous Robot}{1}\hfill
 \thumb{midi-assembled.jpg}{Hadouken MIDI Instrument}{2}\hfill
 \thumb{uav-controllers.png}{UAV Pitch Control}{3}\hfill
-\thumb{fpga-board.png}{FPGA Synthesizer}{4}
+\thumb{dj-circuit.png}{DJ Board}{4}\hfill
+\thumb{fpga-board.png}{FPGA Synthesizer}{5}
 
 % =====================================================================
 %  PROJECTS, newest first
@@ -247,11 +248,22 @@
   {uav-wiener.png}{Wiener filter error (left) and the restored RF signal over the original (right)}
 
 \projectfour{4}
+  {DJ Board on an STM32}
+  {Embedded Systems \textbar{} Jan. 2026 to May 2026}
+  {\system{Mic\ar ADC\ar 40KB buffer in memory\ar effects change the buffer\ar DAC\ar amp\ar speaker}{Recording at 8kHz (8,000 samples a second) left room for only 2 seconds, so I dropped to 4kHz to get 5 seconds without adding a memory chip.}
+   \approach{The ADC (analog to digital converter) turns the mic's voltage into a number from 0 to 4095, and the DAC turns the numbers back into voltage. A timer interrupts the chip exactly 4,000 times a second, and a state machine records, plays or waits, so playback matches the recording: not faster, slower or wobbly. Each of the 7 effects is math on the saved numbers; an echo adds half of the sound from 0.1s earlier. Hiss came from the ADC not having enough time per sample, so I gave it more. Clicks came from sudden voltage jumps, so the speaker rests at silence between clips and each clip fades in and out.}
+   \outcome{The board records 5 seconds of 12-bit audio, plays all 7 effects, and its playback matched the original recording on the oscilloscope.}\label{p4}}
+  {dj-circuit.png}{The board}
+  {dj-hardware.png}{Hardware: wiring diagram}
+  {dj-software.png}{Software: the state machine}
+  {dj-scope.png}{Oscilloscope captures of the effects}
+
+\projectfour{5}
   {FPGA Audio Synthesizer}
   {Digital Logic Circuits \textbar{} Sept. 2025 to Dec. 2025}
   {\system{Keyboard notes + octave switch\ar FPGA (clock)\ar 12 note frequencies\ar PWM mixer\ar speaker}{Every sound is made from timing: a note is a count of clock ticks, and fewer ticks per wave means a higher note.}
    \approach{One octave up is half the ticks. Division filled over 250\% of the chip, so I wrote one octave by hand and made the other seven with bit shifts: in binary, crossing off the last digit divides by 2, and it costs the chip nothing. A pin can only be on or off, so chords turned into static. PWM (pulse width modulation) fakes the in-between levels by switching the pin very fast. A tuner showed every note an octave too low, so I rebuilt the scale for the real clock, and widening the tick counter reached down to 16Hz.}
-   \outcome{All 12 notes across 8 octaves (16Hz to 8kHz), chords of 5 to 6 notes in the lowest octave, and every note at once in the highest.}\label{p4}}
+   \outcome{All 12 notes across 8 octaves (16Hz to 8kHz), chords of 5 to 6 notes in the lowest octave, and every note at once in the highest.}\label{p5}}
   {fpga-board.png}{The complete board}
   {fpga-octaves.png}{The switch that selects the octave}
   {fpga-chord-high.png}{C + E summed in octave 7 (red)}
