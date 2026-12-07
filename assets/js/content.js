@@ -132,16 +132,24 @@ const SITE = {
       tools: ["ESP32", "Arduino", "IR LED and photodetector", "Colored LEDs", "PCB design", "SolidWorks"],
       cover: "card.jpg",
       sections: [
-        { heading: "Goal", body: [
-          "The robot has to follow a colored lane and avoid obstacles without anyone controlling it, and it may only accept commands from our own team. That means every decision it makes depends on sensor readings and commands it can trust."
+        { heading: "The Whole System", body: [
+          "Team command (with our key) → ESP32 state machine → IR obstacle check + color lane check → motors",
+          "The robot drives itself, so every move depends on things it can trust: commands only count if they carry our team key, and sensor readings have the room light taken out."
         ]},
-        { heading: "How It Works", body: [
-          "I built a 7-state state machine on the ESP32 that authenticates every websocket command with our team key and rejects any command without it.",
-          "For obstacles, an IR LED shines forward and a photodetector measures the light that bounces back. Light already in the room also reaches the detector, so each reading subtracts the value with the LED off from the value with it on, leaving only the reflected IR. At startup the robot learns its normal level, and it stops its motors only when the signal rises 6 standard deviations above it.",
-          "For the lane, LEDs of different colors take turns lighting the track, and a photodetector measures how much of each color reflects back, since black, yellow, red and blue each reflect the colors differently."
+        { heading: "Only Our Team's Commands", body: [
+          "Commands come in over WiFi (a websocket). Each one has to carry our team key, and any command without it is ignored.",
+          "I built a state machine with 7 states: the robot is always in one of them, and only trusted commands switch it between them."
+        ]},
+        { heading: "Seeing Obstacles (IR)", body: [
+          "An IR LED shines forward and a light sensor measures what bounces back off an obstacle. Light already in the room hits the sensor too, so the robot reads once with the LED on and once with it off, then subtracts. What's left is only the reflection.",
+          "At startup the robot learns its normal reading and how much it jumps around. It stops only when the reading rises 6 standard deviations above normal (6 times further than its usual jumping around), so small flickers don't stop it."
+        ]},
+        { heading: "Seeing the Lane (in progress)", body: [
+          "LEDs of different colors take turns lighting the track, and the sensor measures how much of each color bounces back. Black, yellow, red and blue each reflect the colors differently, so the pattern tells the robot which color it's on."
         ]},
         { heading: "Result So Far", image: "ladybug-body.png", body: [
-          "The state machine and the obstacle detection work, and the lane color sensing is in progress. The ladybug-shaped body is modeled in SolidWorks, and next we assemble the robot inside it on a custom ESP32 PCB, program lane following and use sound (its volume and certain notes) to control the robot's movements."
+          "The state machine and the obstacle detection work, and the lane sensing is in progress.",
+          "Still to come: ladybug body (SolidWorks) → custom ESP32 PCB → lane following → sound control (volume and notes move the robot)"
         ]}
       ],
       gallery: [
@@ -165,21 +173,29 @@ const SITE = {
       tools: ["Max", "Reason (Subtractor, NN-19)", "MIDI", "Arduino Mega", "Bend sensors", "Time-of-flight distance sensor (I2C)", "Slide potentiometers", "Onshape", "Laser cutting", "3D printing"],
       cover: "card.jpg",
       sections: [
-        { heading: "Goal", body: [
-          "The Hadouken is named after the Street Fighter move where a player gathers energy in their hands and releases it. Our goal was an instrument that turns that gesture into music and that anyone can play without training."
+        { heading: "The Whole System", body: [
+          "Hand and foot sensors → Arduino Mega → my Max patch → MIDI → Reason instruments → sound",
+          "The Hadouken is the Street Fighter move where a player gathers energy in their hands and releases it. Our goal was to turn that gesture into an instrument anyone can play without training."
         ]},
-        { heading: "How It Works", image: "footboard-cad.jpg", body: [
-          "Bend sensors on four fingers of each hand play 8 notes, one per finger, and a button under each thumb moves them up or down an octave. A distance sensor on the palm adds vibrato (an LFO) that grows stronger as the hands move apart. Under the feet, a laser-cut footboard holds three slide potentiometers for volume, panning and pitch bend, plus seven buttons that change the instrument, octave and mode or hold notes like a piano's sustain pedal."
+        { heading: "What Each Part Controls", image: "footboard-cad.jpg", body: [
+          "Fingers → 8 notes",
+          "Thumb buttons → octave up or down",
+          "Distance between the hands → vibrato",
+          "Foot sliders → volume, panning, pitch bend",
+          "Foot buttons → instrument, octave, mode, sustain"
         ]},
-        { image: "max-patch.jpg", body: [
-          "The Arduino prints every sensor reading on one line, and my Max patch reads that line 50 times per second and turns each value into a MIDI message. Bending a finger past a threshold plays a note, and how far it bends sets how hard the note plays (MIDI velocity 30 to 127), and each slider is scaled from its real range into MIDI's 0 to 127, with any value from 60 to 68 counted as center since a slider rarely rests exactly in the middle. Reason then plays the notes on four instruments with different timbres (a Subtractor synthesizer pad, plus a fretless bass, a vibraphone and an organ on the NN-19 sampler).",
-          "Sending everything through one MIDI port made each note also play on whichever track was selected, so the messages are split across two ports, with panning and volume on their own port so they always control the instrument that is playing. Two more buttons shift every note through all 12 keys, starting at middle C, and before the instrument or key changes, the patch turns off any notes still playing so none get stuck. The patch also sends the mode, octave, instrument and key to the screen."
+        { heading: "My Max Patch: Sensor Numbers → MIDI", image: "max-patch.jpg", body: [
+          "MIDI is the language instruments understand: which note, how hard, how loud and so on, all as numbers from 0 to 127. The Arduino sends every sensor reading on one line, and my patch reads it 50 times a second and turns each value into MIDI.",
+          "Bending a finger past a set point plays its note, and how far it bends sets how hard it plays (30 to 127). Each slider's real range is stretched to fit 0 to 127, and since a slider rarely rests exactly in the middle, anything from 60 to 68 counts as center.",
+          "Vibrato is a wobble in pitch, made by a slow repeating wave (an LFO), and it gets stronger as the hands move apart. The 7 modes (Ionian to Locrian) pick which 8 notes the fingers play."
         ]},
-        { image: "wiring-box.jpg", body: [
-          "I also worked with my team on the wiring. A shielded cable runs from the footboard through a box on the player's back up to the hands, held by cable glands that take about 75N of pull before any reaches the wires. The bend sensors kept breaking from soldering heat, so they are now clipped in place instead."
+        { heading: "What We Fixed", image: "wiring-box.jpg", body: [
+          "Notes playing twice: with one MIDI port, every note also played on whichever track was selected in Reason. Splitting into two ports fixed it, with volume and panning on their own port so they always control the instrument that's playing.",
+          "Stuck notes: before the instrument or key changes, the patch turns off any note still playing.",
+          "Broken sensors: soldering heat kept breaking the bend sensors, so now they're clipped in."
         ]},
         { heading: "Result So Far", body: [
-          "The first version plays 8 notes in any of the 7 modes (Ionian through Locrian) and all 12 keys, across three octaves above and below middle C, on 4 instruments. Next, we want a wireless version."
+          "The first version plays 8 notes in any of 7 modes and 12 keys, three octaves up or down from middle C, on 4 instruments in Reason. Next, we want a wireless version."
         ]}
       ],
       gallery: [
@@ -263,17 +279,23 @@ const SITE = {
       tools: ["MATLAB", "PID control", "Wiener filtering"],
       cover: "card.jpg",
       sections: [
-        { heading: "Goal", body: [
-          "The UAV has to stay level while it collects RF signals, and the signals blurred by its shaking have to be restored."
+        { heading: "The Whole System", body: [
+          "PID steadies the UAV → shorter wobble → less blur on the RF (radio) signal → Wiener filter un-blurs it",
+          "The UAV is a drone carrying an antenna that records radio signals. When it wobbles, the antenna smears the signal the way a shaky camera blurs a photo, so a steadier drone means less blur."
         ]},
-        { heading: "How It Works", body: [
-          "Using Routh-Hurwitz analysis, I proved that P and PI controllers can never stabilize the UAV, which meant it needed a full PID controller. To find the best PID settings, I searched 15,625 gain combinations and refined the grid 10 times.",
-          "Since even a stable UAV shakes slightly and blurs the signals it receives, I then restored a blurred RF signal made of radar, chirp and communications components with noise at 40dB SNR, using a generalized Wiener filter in MATLAB.",
-          "The controller's settling time sets how long the blur lasts, so I also simulated a controller that settles in 2 seconds instead of 0.5."
+        { heading: "Part 1: Keeping the UAV Steady (PID)", body: [
+          "A PID controller keeps comparing the drone's tilt to where it should be and pushes it back. P pushes based on how far off it is right now, D pushes based on how fast it's moving (like friction, which lets it settle), and I pushes on small error that builds up over time, so it lands exactly on target.",
+          "Using Routh-Hurwitz analysis (a test of whether a system settles or runs away), I proved that P alone rocks back and forth forever and PI gets worse over time, so it needed all three.",
+          "I tried 15,625 combinations of how hard P, I and D push, kept the ones that met real UAV specs, picked the one that pushes the least while still passing, and zoomed in around it 10 times."
+        ]},
+        { heading: "Part 2: Un-blurring the Signal (Wiener Filter)", body: [
+          "Even with PID, the drone wobbles for about 0.5s after a bump, so the recording of radar, chirp and communication signals comes out smeared: each sample gets mixed with its neighbors.",
+          "Looking at the signal as frequencies, the blur is just multiplication (recorded = blur × clean), so the obvious fix is to divide by the blur. The problem is that the blur is almost 0 at some frequencies, and dividing the noise by almost 0 makes the noise huge.",
+          "The Wiener filter divides by the blur with a small number added to the bottom, so it can never divide by 0. Where the blur kept the signal, it acts like dividing; where the blur wiped it out, it backs off instead of making the noise huge."
         ]},
         { heading: "Result", body: [
-          "The PID controller reached a 52ms rise time, 2.6% overshoot and 500ms settling time, all within real UAV specs, and its 88.3° phase margin is well above the usual 45° guideline. The Wiener filter cut error by 77% compared with a direct inverse (MSE 2.272 to 0.521).",
-          "With the slower controller, the blur grew from 11 to 44 samples and the recovery error was 1.5 times worse (MSE 0.539 to 0.827), so better control directly means cleaner RF data."
+          "The PID controller rises in 52ms, overshoots by only 2.6% and settles in 500ms, all within real UAV specs. The Wiener filter cut the error 77% compared with dividing directly (MSE 2.272 to 0.521).",
+          "A controller that took 2s to settle instead of 0.5s made the blur 4 times longer (11 to 44 samples) and the restored signal 1.5 times worse, so better control directly means cleaner radio data."
         ]}
       ],
       gallery: [
@@ -299,16 +321,24 @@ const SITE = {
       tools: ["STM32L432KC", "C", "ADC and DAC", "Oscilloscope"],
       cover: "card.jpg",
       sections: [
-        { heading: "Goal", body: [
-          "The board has to record sound and play it back in real time with 7 effects (echo, reverse, speed, loop size, pitch up, pitch down, volume), all within the STM32's 64KB of on-chip memory."
+        { heading: "The Whole System", body: [
+          "Mic → ADC → 40KB buffer in memory → effects change the buffer → DAC → amp → speaker",
+          "Recording at 8kHz (8,000 samples a second) left room for only 2 seconds, so I dropped to 4kHz to get 5 seconds without adding a memory chip. The trade: the board only picks up sounds up to 2kHz instead of 4kHz, so it sounds a little duller."
         ]},
-        { heading: "How It Works", body: [
-          "Recording at 8kHz left room for only 2 seconds of audio, so I lowered the sample rate to 4kHz, which stores 5 seconds of 12-bit audio in a 40KB buffer.",
-          "Since every effect depends on a clean recording, the main problem to solve was that playback came out with a high-pitched hiss and clicks. To fix the hiss, I wrote a state machine driven by a 4kHz timer interrupt, so every sample was recorded and played at the same rate, and I lengthened the ADC sampling time to 12.5 cycles so each microphone reading had time to settle.",
-          "The clicks came from sudden jumps in the speaker signal, so I held the speaker at mid-rail (its resting level) between clips and faded each clip in and out over 256 samples (64ms)."
+        { heading: "Sound In and Out", body: [
+          "The ADC (analog to digital converter) turns the mic's voltage into a number from 0 to 4095, one sample every 250µs. The DAC (digital to analog converter) turns those numbers back into voltage, with silence at 2048, the middle of the range (mid-rail).",
+          "A timer interrupts the chip exactly 4,000 times a second. Each time, a state machine checks the mode: Recording saves one sample, Playing sends one to the speaker, Idle does nothing. Saving and playing are both spaced exactly 250µs apart, so playback matches the recording: not faster, slower or wobbly."
+        ]},
+        { heading: "The Effects", body: [
+          "Echo → reverse → speed → loop size → pitch up → pitch down → volume",
+          "Each effect is math on the saved numbers. An echo, for example, is the same sound coming back later and quieter, so each sample gets half of the sample from 0.1s earlier added to it."
+        ]},
+        { heading: "What I Fixed", body: [
+          "Hiss: the ADC didn't have enough time to measure each sample, so readings were a little off. I gave it more time (12.5 cycles) so each reading could settle.",
+          "Clicks: a speaker pops when its voltage jumps, so it rests at silence (2048) between clips, and each clip fades in and out over 64ms."
         ]},
         { heading: "Result", body: [
-          "An oscilloscope confirmed that the playback matched the original recording. I also checked each effect's output on the oscilloscope (such as speed and pitch) to make sure the signal processing was correct."
+          "An oscilloscope confirmed that the playback matched the original recording, and I checked each effect's output on it (such as speed and pitch) to make sure the math was right."
         ]}
       ],
       gallery: [
@@ -332,15 +362,19 @@ const SITE = {
       tools: ["Python", "PyTorch", "pandas", "CUDA", "CTGAN", "PINN"],
       cover: "card.jpg",
       sections: [
-        { heading: "Goal", body: [
-          "The project tests whether a more aggressive AI model can find better RRAM memory designs than a published framework, without inventing designs that cannot physically exist."
+        { heading: "The Whole System", body: [
+          "Training data → CTGAN invents new designs → PINN rejects the impossible ones → best designs",
+          "RRAM is a kind of memory. A published framework used AI to suggest RRAM designs, and I tested whether a bolder model could find better ones without inventing designs that can't physically exist."
         ]},
-        { heading: "How It Works", body: [
-          "The published framework I extended used a CVAE, a model that averages its training data. That made it reliable for standard designs, although it also smoothed away the extreme designs where the best performance is found. I therefore replaced the CVAE with a CTGAN, which searches those extremes more aggressively. Since an aggressive search can also invent designs that cannot physically exist, I used the framework's physics model (PINN) as a referee to reject them.",
-          "The CTGAN collapsed at 500 training samples and stayed noisy at 2,500, so I grew the dataset tenfold to 5,000 samples, where it converged across 3 oxide materials (Al2O3, HfO2 and TiO2). Along the way, the best design's endurance rose from 2.79×10⁸ cycles at 500 samples to 4.84×10⁹ at 5,000."
+        { heading: "Bolder Model, Same Referee", body: [
+          "The published framework used a CVAE, a model that averages what it learned. That keeps it safe on standard designs but smooths away the extreme ones, where the best performance is. I replaced it with a CTGAN, which explores those extremes.",
+          "A bolder search can also invent designs that break physics, so I kept the framework's physics model (PINN, a neural network that knows the physics rules) as a referee to throw them out."
+        ]},
+        { heading: "More Data", body: [
+          "The CTGAN fell apart at 500 training samples and stayed noisy at 2,500, so I grew the data tenfold to 5,000. There it worked across 3 materials (Al2O3, HfO2 and TiO2)."
         ]},
         { heading: "Result", body: [
-          "The best Al2O3 design reached 4.84×10⁹ cycles against the published 3.85×10⁹ (25% higher endurance) and 310.7pJ against 350.6pJ (11% lower switching energy), in exchange for slightly slower switching (6.57ns vs 4.07ns). This showed that the adversarial approach works once it has enough data."
+          "The best Al2O3 design lasts 25% more write cycles before wearing out (4.84×10⁹ vs 3.85×10⁹) and uses 11% less energy to flip a bit (310.7pJ vs 350.6pJ), in exchange for slightly slower switching (6.57ns vs 4.07ns). The bolder model works once it has enough data."
         ]}
       ],
       gallery: [
@@ -363,16 +397,27 @@ const SITE = {
       tools: ["SystemVerilog", "FPGA", "PWM"],
       cover: "card.jpg",
       sections: [
-        { heading: "Goal", body: [
-          "The synthesizer has to play notes and chords from a MIDI keyboard across 8 octaves, using hardware written in SystemVerilog on an FPGA."
+        { heading: "The Whole System", body: [
+          "Keyboard notes + octave switch → FPGA (clock) → 12 note frequencies → PWM mixer → speaker",
+          "Every sound here is made from timing alone: a note is a count of clock ticks, and a chord is a pin switched on and off fast enough to fake in-between levels."
         ]},
-        { heading: "How It Works", body: [
-          "Calculating the frequency of every note by division required over 250% of the FPGA's space. Since each octave is exactly double the frequency of the one below it and dividing by 2 is equivalent to shifting the bits one place, I calculated one octave by hand and derived the other seven with bit shifts, which brought the design within the chip's capacity.",
-          "Testing with a tuner showed every note playing an octave too low, meaning the clock ran at twice the rate the code assumed, so I rebuilt the 12-note scale for the real clock. The lowest note the design could reach was F#2 (about 92Hz), and widening the counter that holds each note's period extended the range down to 16Hz, completing all 8 octaves.",
-          "Chords of more than 2 notes (or any chord in a low octave) turned into static. Plotting C and E summed in octave 3 and octave 7 in Desmos showed the output was not following the summed wave, so I mixed the notes with PWM instead. More PWM bits made chords clearer but quieter, and a 3-bit bus gave the best balance."
+        { heading: "Making a Note", body: [
+          "The clock ticks millions of times a second. To make a note, the FPGA counts ticks and flips the output on for half the count and off for the other half. The fewer ticks per wave, the higher the note."
+        ]},
+        { heading: "Changing Octaves With a Bit Shift", body: [
+          "One octave up is double the frequency, which means half the ticks. Calculating every note by division filled over 250% of the chip, so I wrote the tick counts for one octave by hand and made the other seven with bit shifts.",
+          "In normal numbers, crossing off the last zero of 500 gives 50: you divided by 10 without doing any math. The chip stores numbers in binary (only 0s and 1s), where crossing off the last digit divides by 2. So going up one octave means crossing off one digit, which is just wiring and costs the chip nothing."
+        ]},
+        { heading: "Chords With PWM", body: [
+          "A chord adds notes together, so the added wave has every level in between: high when both notes peak, low when both dip. An FPGA pin can only be on or off, so putting two notes on one pin lost those levels and turned the chord into static.",
+          "PWM (pulse width modulation) fakes the in-between levels by switching the pin very fast: it counts how many notes are on right now and keeps the pin on for that fraction of each tiny window. More bits fit more notes but make each one quieter, and 3 bits gave the best balance."
+        ]},
+        { heading: "What I Fixed", body: [
+          "Octave off: a tuner showed every note an octave too low, meaning the tick counts were twice too big, so I rebuilt the scale for the real clock.",
+          "Low notes: lower notes need more ticks per wave, and the counter that holds them topped out at F#2 (about 92Hz). Widening the counter let it reach down to 16Hz."
         ]},
         { heading: "Result", body: [
-          "The keyboard plays a full 12-note scale across 8 octaves (16Hz to 8kHz), with chords of 5 to 6 notes in the lowest octave and every note at once in the highest."
+          "The keyboard plays all 12 notes across 8 octaves (16Hz to 8kHz), with chords of 5 to 6 notes in the lowest octave and every note at once in the highest."
         ]}
       ],
       gallery: [
@@ -398,12 +443,13 @@ const SITE = {
       tools: ["Arduino", "Photodiode", "Op-amp comparator", "MOSFETs", "Analog Discovery 2"],
       cover: "card.jpg",
       sections: [
-        { heading: "Goal", body: [
-          "The traffic light has to react to the traffic it sees, so more cars shorten the red light and lengthen the green, and fewer cars do the opposite. A light on a fixed timer makes drivers wait just as long on an empty road as on a busy one."
+        { heading: "The Whole System", body: [
+          "Car blocks the light → photodiode → op-amp comparator → one clean pulse per car → Arduino counts → red and green times → LEDs",
+          "A light on a fixed timer makes drivers wait just as long on an empty road as on a busy one. This one counts the cars, so more cars shorten the red and lengthen the green."
         ]},
-        { heading: "How It Works", body: [
-          "Each car is an object passing between a light and a photodiode. Since the photodiode's signal is noisy, an op-amp compares it with a clean, stable reference voltage and turns each car into one clear digital pulse.",
-          "An Arduino counts those pulses during each green light and uses a timer to set the length of the next red light, while MOSFETs act as switches so the Arduino can drive all six LEDs."
+        { heading: "Counting Cars", body: [
+          "Each car passes between a light and a photodiode (a sensor that turns light into a signal). That signal is noisy, so an op-amp compares it with a steady reference voltage and turns each car into one clean on/off pulse.",
+          "The Arduino counts those pulses during each green light and uses a timer to set the next red. MOSFETs act as switches so the Arduino can power all six LEDs."
         ]},
         { heading: "Result", body: [
           "In our demo, light traffic produced a long red light, and heavy traffic produced a shorter red light and a longer green."

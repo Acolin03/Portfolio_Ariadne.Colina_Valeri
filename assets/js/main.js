@@ -193,7 +193,7 @@
       const words = `${s.heading ? `<h2>${esc(s.heading)}</h2>` : ""}
           ${keep(s.missing) ? `<p class="pair"><span>The Gap</span>${txt(s.missing)}</p>` : ""}
           ${keep(s.fix) ? `<p class="pair"><span>The Solution</span>${txt(s.fix)}</p>` : ""}
-          ${s.body.map((b) => `<p>${txt(b)}</p>`).join("")}`;
+          ${s.body.map((b) => `<p${b.includes("→") ? ' class="chain"' : ""}>${txt(b)}</p>`).join("")}`;
       if (!s.image) return `<section class="panel reveal">${words}</section>`;
       const src = imgPath(p, s.image);
       return `<section class="panel reveal with-pic"><a class="pic" data-media href="${src}" target="_blank" rel="noopener"><img src="${src}" alt="${esc(s.heading)}" loading="lazy" onerror="__imgMissing(this)"></a><div>${words}</div></section>`;
