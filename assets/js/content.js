@@ -115,6 +115,7 @@ const SITE = {
                project page. For a YouTube video use
                { type: "youtube", id: "VIDEO_ID", caption: "..." }
                and add vertical: true if it is a Short.
+               Add half: true to put a video beside the next picture.
                Add wide: true to give an image the full row.
      links:    buttons under the project's title (code, report, poster)
      ------------------------------------------------------------------- */
@@ -153,6 +154,9 @@ const SITE = {
         ]}
       ],
       gallery: [
+        { type: "youtube", id: "ofAiXhvCFrs", half: true, caption: "The robot on the solo track" },
+        { type: "image", src: "track-route.jpg", caption: "The solo track route: the robot makes moves 1 to 7 in order." },
+        { type: "youtube", id: "IEP2Dk-11FM", caption: "Our Go Beyond demo" },
         { type: "youtube", id: "9TOmrrsm1gQ", vertical: true, caption: "The robot moving on remote commands" },
         { type: "youtube", id: "sbWKclkbwGo", caption: "CAD walkthrough of the ladybug body, outside and then the inside setup" },
         { type: "image", src: "ladybug-open.png", caption: "The ladybug body with the shell open, showing the inside setup" },
@@ -199,8 +203,10 @@ const SITE = {
         ]}
       ],
       gallery: [
-        { type: "image", src: "assembled.jpg", wide: true, caption: "The assembled footboard, with the hand sensors on the table behind it." },
-        { type: "image", src: "sketch.jpg", caption: "Our sketch of the player, the hand sensors and the footboard." },
+        { type: "image", src: "playing.jpg", caption: "Me wearing the hand sensors, with the footboard at my feet." },
+        { type: "image", src: "gloves.jpg", caption: "The hand sensors up close: bending a finger plays its note." },
+        { type: "image", src: "footboard-top.jpg", wide: true, caption: "The footboard from above: 3 sliders, 7 buttons and the screen." },
+        { type: "image", src: "sketch.jpg", wide: true, caption: "Our sketch of the player, zooming in on the hand sensors and the footboard." },
         { type: "image", src: "reason.jpg", caption: "Reason's Subtractor synthesizer and NN-19 sampler, the instruments the notes play on." },
         { type: "image", src: "schematic.jpg", wide: true, caption: "The full circuit: bend sensors, slide potentiometers, buttons, the distance sensor and the screen, all wired to an Arduino Mega." }
       ],

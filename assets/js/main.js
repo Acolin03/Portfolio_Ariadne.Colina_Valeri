@@ -177,7 +177,7 @@
     const gallery = p.gallery
       .map((g) => {
         if (g.type === "youtube") {
-          return `<figure class="${g.vertical ? "tall" : "wide"}"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(g.id)}" title="${esc(g.caption || p.title)}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>${caption(g)}</figure>`;
+          return `<figure class="${g.vertical ? "tall" : g.half ? "half" : "wide"}"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(g.id)}" title="${esc(g.caption || p.title)}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>${caption(g)}</figure>`;
         }
         const src = imgPath(p, g.src);
         const media =
