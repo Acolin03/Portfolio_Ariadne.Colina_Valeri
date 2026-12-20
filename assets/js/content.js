@@ -116,7 +116,8 @@ const SITE = {
                { type: "youtube", id: "VIDEO_ID", caption: "..." }
                and add vertical: true if it is a Short.
                Add half: true to put a video beside the next picture.
-               Add wide: true to give an image the full row.
+               Add wide: true to give an image the full row, or pair: true
+               to put it beside the next image at the same height.
      links:    buttons under the project's title (code, report, poster)
      ------------------------------------------------------------------- */
   projects: [
@@ -203,12 +204,12 @@ const SITE = {
         ]}
       ],
       gallery: [
-        { type: "image", src: "gloves.jpg", caption: "Wearing the hand sensors: bending a finger plays its note." },
-        { type: "image", src: "hand-sensors.jpg", caption: "The hand sensors on their own: a bend sensor on each finger." },
-        { type: "image", src: "footboard-top.jpg", wide: true, caption: "The footboard from above: 3 sliders, 7 buttons and the screen." },
+        { type: "image", src: "gloves.jpg", wide: true, caption: "Wearing the hand sensors: bending a finger plays its note." },
+        { type: "image", src: "hand-sensors.jpg", pair: true, caption: "The hand sensors on their own: a bend sensor on each finger." },
+        { type: "image", src: "footboard-top.jpg", caption: "The footboard from above: 3 sliders, 7 buttons and the screen." },
         { type: "image", src: "sketch.jpg", wide: true, caption: "Our sketch of the player, zooming in on the hand sensors and the footboard." },
-        { type: "image", src: "reason.jpg", caption: "Reason's Subtractor synthesizer and NN-19 sampler, the instruments the notes play on." },
-        { type: "image", src: "schematic.jpg", wide: true, caption: "The full circuit: bend sensors, slide potentiometers, buttons, the distance sensor and the screen, all wired to an Arduino Mega." }
+        { type: "image", src: "reason.jpg", pair: true, caption: "Reason's Subtractor synthesizer and NN-19 sampler, the instruments the notes play on." },
+        { type: "image", src: "schematic.jpg", caption: "The full circuit: bend sensors, slide potentiometers, buttons, the distance sensor and the screen, all wired to an Arduino Mega." }
       ],
       links: []
     },

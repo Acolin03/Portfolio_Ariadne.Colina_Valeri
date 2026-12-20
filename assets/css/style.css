@@ -202,7 +202,7 @@ footer.site{text-align:center; padding:28px 24px 40px; color:var(--sub); font-si
 /* Photos, graphs and videos come before the write-up: wide ones take the full row. */
 .gallery{display:grid; gap:20px; grid-template-columns:repeat(2, 1fr); margin:32px 0;}
 .gallery figure{margin:0;}
-.gallery .wide{grid-column:1 / -1;}
+.gallery .wide{grid-column:1 / -1;} .gallery .duo{grid-column:1 / -1; display:flex; gap:20px; align-items:flex-start;} .gallery .duo figure{flex:1 1 0; min-width:0;}
 .gallery img, .gallery video{width:100%; border-radius:12px; border:1px solid var(--line); background:var(--card);}
 .gallery iframe{width:100%; aspect-ratio:16/9; border:1px solid var(--line); border-radius:12px; display:block; background:var(--blue-soft);}
 .gallery .tall iframe{aspect-ratio:9/16;}
@@ -235,6 +235,6 @@ figcaption{font-size:0.88rem; color:var(--sub); margin-top:8px;}
   .panel{padding:22px 20px;}
   .project{padding:36px 16px 56px;}
   .card-grid{grid-template-columns:1fr;}
-  .gallery figure:not(.tall){grid-column:1 / -1;}
+  .gallery figure:not(.tall){grid-column:1 / -1;} .gallery .duo{flex-direction:column;} .gallery .duo figure{flex:none !important; width:100%;}
 }
 .panel p.chain{font-weight:600;}

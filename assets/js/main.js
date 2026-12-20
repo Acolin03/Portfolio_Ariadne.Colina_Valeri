@@ -186,6 +186,16 @@
             : `<a href="${src}" target="_blank" rel="noopener"><img src="${src}" alt="${esc(g.caption || p.title)}" loading="lazy" onerror="__imgMissing(this)"></a>`;
         return `<figure data-media${g.wide ? ` class="wide"` : ""}>${media}${caption(g)}</figure>`;
       })
+      // pair: true puts an image beside the next one, both the same height.
+      .map((html, i, all) => {
+        if (p.gallery[i].pair && all[i + 1] !== undefined) {
+          const sized = (h) => h.replace("<img ", `<img onload="this.closest('figure').style.flex=this.naturalWidth/this.naturalHeight+' 1 0'" `);
+          const pairHtml = `<div class="duo">${sized(html)}${sized(all[i + 1])}</div>`;
+          all[i + 1] = "";
+          return pairHtml;
+        }
+        return html;
+      })
       .join("");
 
     // A section is plain paragraphs, or a picture beside "what was missing" and "what this does".
