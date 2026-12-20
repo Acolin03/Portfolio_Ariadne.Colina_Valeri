@@ -208,7 +208,7 @@ const SITE = {
         { type: "image", src: "hand-sensors.jpg", pair: true, caption: "The hand sensors on their own: a bend sensor on each finger." },
         { type: "image", src: "footboard-top.jpg", caption: "The footboard from above: 3 sliders, 7 buttons and the screen." },
         { type: "image", src: "sketch.jpg", wide: true, caption: "Our sketch of the player, zooming in on the hand sensors and the footboard." },
-        { type: "image", src: "reason.jpg", pair: true, caption: "Reason's Subtractor synthesizer and NN-19 sampler, the instruments the notes play on." },
+        { type: "image", src: "reason.jpg", caption: "Reason's Subtractor synthesizer and NN-19 sampler, the instruments the notes play on." },
         { type: "image", src: "schematic.jpg", caption: "The full circuit: bend sensors, slide potentiometers, buttons, the distance sensor and the screen, all wired to an Arduino Mega." }
       ],
       links: []
