@@ -183,7 +183,7 @@
         const media =
           g.type === "video"
             ? `<video src="${src}" controls preload="metadata" onerror="__imgMissing(this)"></video>`
-            : `<a href="${src}" target="_blank" rel="noopener"><img src="${src}" alt="${esc(g.caption)}" loading="lazy" onerror="__imgMissing(this)"></a>`;
+            : `<a href="${src}" target="_blank" rel="noopener"><img src="${src}" alt="${esc(g.caption || p.title)}" loading="lazy" onerror="__imgMissing(this)"></a>`;
         return `<figure data-media${g.wide ? ` class="wide"` : ""}>${media}${caption(g)}</figure>`;
       })
       .join("");

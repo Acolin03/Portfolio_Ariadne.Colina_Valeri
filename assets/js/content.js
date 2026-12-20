@@ -203,8 +203,8 @@ const SITE = {
         ]}
       ],
       gallery: [
-        { type: "image", src: "playing.jpg", caption: "Me wearing the hand sensors, with the footboard at my feet." },
-        { type: "image", src: "gloves.jpg", caption: "The hand sensors up close: bending a finger plays its note." },
+        { type: "image", src: "gloves.jpg", caption: "Wearing the hand sensors: bending a finger plays its note." },
+        { type: "image", src: "hand-sensors.jpg", caption: "The hand sensors on their own: a bend sensor on each finger." },
         { type: "image", src: "footboard-top.jpg", wide: true, caption: "The footboard from above: 3 sliders, 7 buttons and the screen." },
         { type: "image", src: "sketch.jpg", wide: true, caption: "Our sketch of the player, zooming in on the hand sensors and the footboard." },
         { type: "image", src: "reason.jpg", caption: "Reason's Subtractor synthesizer and NN-19 sampler, the instruments the notes play on." },
