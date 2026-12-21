@@ -123,19 +123,18 @@ const SITE = {
   projects: [
     {
       id: "slam-robot",
-      status: "In progress",
       featured: true,
       title: "Autonomous ESP32 Robot",
       fields: ["Embedded Systems"],
       course: "Junior Design",
-      date: "Sept. 2026 to Present",
-      summary: "An autonomous robot that follows a colored lane and avoids obstacles using IR and color sensing.",
-      result: "So far, it accepts only our team's commands and stops when an obstacle is in front of it.",
+      date: "Sept. 2026 to Dec. 2026",
+      summary: "An autonomous robot that follows a colored lane, avoids obstacles using IR and color sensing, and changes speed with sound.",
+      result: "It takes only our team's commands, follows the lane, stops for obstacles, and speeds up when it is loud and slows down when it is soft.",
       tools: ["ESP32", "Arduino", "IR LED and photodetector", "Colored LEDs", "PCB design", "SolidWorks"],
       cover: "card.jpg",
       sections: [
         { heading: "The Whole System", body: [
-          "Team command (with our key) → ESP32 state machine → IR obstacle check + color lane check → motors",
+          "Team command (with our key) → ESP32 state machine → IR obstacle check + color lane check + sound level → motors",
           "The robot drives itself, so every move depends on things it can trust: commands only count if they carry our team key, and sensor readings have the room light taken out."
         ]},
         { heading: "Only Our Team's Commands", body: [
@@ -146,22 +145,18 @@ const SITE = {
           "An IR LED shines forward and a light sensor measures what bounces back off an obstacle. Light already in the room hits the sensor too, so the robot reads once with the LED on and once with it off, then subtracts. What's left is only the reflection.",
           "At startup the robot learns its normal reading and how much it jumps around. It stops only when the reading rises 6 standard deviations above normal (6 times further than its usual jumping around), so small flickers don't stop it."
         ]},
-        { heading: "Seeing the Lane (in progress)", body: [
+        { heading: "Seeing the Lane", body: [
           "LEDs of different colors take turns lighting the track, and the sensor measures how much of each color bounces back. Black, yellow, red and blue each reflect the colors differently, so the pattern tells the robot which color it's on."
         ]},
-        { heading: "Result So Far", image: "ladybug-body.png", body: [
-          "The state machine and the obstacle detection work, and the lane sensing is in progress.",
-          "Still to come: ladybug body (SolidWorks) → custom ESP32 PCB → lane following → sound control (volume and notes move the robot)"
+        { heading: "Result", body: [
+          "The robot follows the lane on the solo track, stops for obstacles and takes only our team's commands. For Go Beyond, sound sets its speed: loud makes it speed up and soft makes it slow down.",
+          "Unfortunately, the final chassis (the ladybug body) and the custom PCB were not used because of time constraints."
         ]}
       ],
       gallery: [
         { type: "youtube", id: "ofAiXhvCFrs", half: true, caption: "The robot on the solo track" },
         { type: "image", src: "track-route.jpg", caption: "The solo track route: the robot makes moves 1 to 7 in order." },
-        { type: "youtube", id: "IEP2Dk-11FM", caption: "Our Go Beyond demo" },
-        { type: "youtube", id: "9TOmrrsm1gQ", vertical: true, caption: "The robot moving on remote commands" },
-        { type: "youtube", id: "sbWKclkbwGo", caption: "CAD walkthrough of the ladybug body, outside and then the inside setup" },
-        { type: "image", src: "ladybug-open.png", caption: "The ladybug body with the shell open, showing the inside setup" },
-        { type: "image", src: "robot.jpg", caption: "The robot so far, wired on a breadboard around the ESP32." }
+        { type: "youtube", id: "IEP2Dk-11FM", caption: "Our Go Beyond demo: loud sound speeds the robot up and soft sound slows it down." }
       ],
       links: []
     },

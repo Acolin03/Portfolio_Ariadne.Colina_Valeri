@@ -208,7 +208,7 @@
 \vspace{0.3in}
 {\centering{\small\bfseries\color{blue}SELECTED PROJECTS}\par}
 \vspace{0.1in}
-\thumb{ladybug-body.png}{Autonomous Robot}{1}\hfill
+\thumb{robot-track.jpg}{Autonomous Robot}{1}\hfill
 \thumb{midi-footboard-top.jpg}{Hadouken MIDI Instrument}{2}\hfill
 \thumb{uav-controllers.png}{UAV Pitch Control}{3}\hfill
 \thumb{dj-circuit.png}{DJ Board}{4}\hfill
@@ -220,12 +220,12 @@
 
 \projectside{1}
   {Autonomous ESP32 Robot}
-  {In progress \textbar{} Junior Design \textbar{} Sept. 2026 to Present}
-  {\system{Team command (with our key)\ar ESP32 state machine\ar IR obstacle check + color lane check\ar motors}{The robot drives itself, so every move depends on things it can trust.}
-   \sofar{Commands only count if they carry our team key, and a 7-state state machine decides what the robot does. For obstacles, an IR LED shines forward and a sensor measures what bounces back. Reading once with the LED on and once with it off, then subtracting, takes out the room light. It stops only when the reading rises 6 standard deviations above normal (6 times its usual jumping around). For the lane, colored LEDs light the track, and the reflections tell black, yellow, red and blue apart.}
-   \upnext{Ladybug body (SolidWorks)\ar custom ESP32 PCB\ar lane following\ar sound control (volume and notes move the robot)}}
-  {robot.jpg}{The robot so far, wired on a breadboard around the ESP32}
-  {ladybug-body.png}{The ladybug body the robot will be assembled in}
+  {Junior Design \textbar{} Sept. 2026 to Dec. 2026}
+  {\system{Team command (with our key)\ar ESP32 state machine\ar IR obstacle check + color lane check + sound level\ar motors}{The robot drives itself, so every move depends on things it can trust.}
+   \approach{Commands only count if they carry our team key, and a 7-state state machine decides what the robot does. For obstacles, an IR LED shines forward and a sensor measures what bounces back. Reading once with the LED on and once with it off, then subtracting, takes out the room light. It stops only when the reading rises 6 standard deviations above normal (6 times its usual jumping around). For the lane, colored LEDs light the track, and the reflections tell black, yellow, red and blue apart.}
+   \outcome{The robot follows the lane on the solo track, stops for obstacles and takes only our team's commands. For Go Beyond, sound sets its speed: loud makes it speed up and soft makes it slow down.}\par\vspace{6pt}Unfortunately, the final chassis (the ladybug body) and the custom PCB were not used because of time constraints.}
+  {robot-track.jpg}{The robot following the lane on the solo track}
+  {robot-route.jpg}{The solo track route: the robot makes moves 1 to 7 in order}
 
 \projectfour{2}
   {Hadouken MIDI Instrument}
