@@ -100,6 +100,7 @@ const SITE = {
      PROJECTS
      id:       short name with no spaces (also the image folder name)
      featured: true = shown on the Projects tab
+     category: which group it sits in on the Projects tab (see categories below)
      status:   add status: "In progress" for something you are still building.
                It goes in the "Current Projects" group at the top.
      fields:   the filter buttons on the Projects tab this project appears
@@ -120,9 +121,21 @@ const SITE = {
                to put it beside the next image at the same height.
      links:    buttons under the project's title (code, report, poster)
      ------------------------------------------------------------------- */
+  /* Project categories, in the order they show on the Projects tab (same as the
+     Project Notes doc). Each project names one in its category field.
+     fill = the block's pastel, tint = the light row color, ink = the dark accent. */
+  categories: [
+    { name: "Sensing",    fill: "#C6E6DA", tint: "#F4FAF7", ink: "#3E8E74", doodle: "antenna" },
+    { name: "Filtering",  fill: "#D3DCF2", tint: "#F6F8FD", ink: "#4C63A0", doodle: "wave" },
+    { name: "Sound",      fill: "#F4D9CD", tint: "#FDF7F4", ink: "#B8694A", doodle: "notes" },
+    { name: "Optimizing", fill: "#E1D6F2", tint: "#F9F6FD", ink: "#7A64B0", doodle: "network" },
+    { name: "Apps",       fill: "#F3E6BF", tint: "#FDFAF1", ink: "#A07D24", doodle: "phone" }
+  ],
+
   projects: [
     {
       id: "slam-robot",
+      category: "Sensing",
       featured: true,
       title: "Autonomous ESP32 Robot",
       fields: ["Embedded Systems"],
@@ -162,6 +175,7 @@ const SITE = {
     },
     {
       id: "midi-instrument",
+      category: "Sensing",
       status: "In progress",
       featured: true,
       title: "Hadouken MIDI Instrument",
@@ -210,6 +224,7 @@ const SITE = {
     },
     {
       id: "cova",
+      category: "Apps",
       status: "In progress",
       featured: true,
       title: "Cova",
@@ -235,6 +250,7 @@ const SITE = {
     },
     {
       id: "astrolabe",
+      category: "Apps",
       featured: true,
       title: "Astrolabe App",
       fields: ["Software"],
@@ -271,6 +287,7 @@ const SITE = {
     },
     {
       id: "uav-control",
+      category: "Filtering",
       featured: true,
       title: "UAV Pitch Control and RF Signal Restoration",
       fields: ["Signal Processing"],
@@ -313,6 +330,7 @@ const SITE = {
     },
     {
       id: "dj-board",
+      category: "Sound",
       featured: true,
       title: "DJ Board on an STM32 (Audio Recorder and Effects Processor)",
       fields: ["Embedded Systems", "Signal Processing"],
@@ -354,6 +372,7 @@ const SITE = {
     },
     {
       id: "ml-research",
+      category: "Optimizing",
       featured: true,
       title: "CTGAN Design Discovery for RRAM",
       fields: ["Machine Learning"],
@@ -389,6 +408,7 @@ const SITE = {
     },
     {
       id: "fpga-synth",
+      category: "Sound",
       featured: true,
       title: "FPGA Audio Synthesizer",
       fields: ["Digital Design"],
@@ -435,6 +455,7 @@ const SITE = {
     },
     {
       id: "traffic-light",
+      category: "Sensing",
       featured: true,
       title: "Smart Traffic Light",
       fields: ["Embedded Systems"],
