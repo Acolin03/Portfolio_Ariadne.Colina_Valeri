@@ -176,7 +176,6 @@ const SITE = {
     {
       id: "midi-instrument",
       category: "Sensing",
-      status: "In progress",
       featured: true,
       title: "Hadouken MIDI Instrument",
       fields: ["Instrument Design"],
@@ -208,8 +207,8 @@ const SITE = {
           "Stuck notes: before the instrument or key changes, the patch turns off any note still playing.",
           "Broken sensors: soldering heat kept breaking the bend sensors, so now they're clipped in."
         ]},
-        { heading: "Result So Far", body: [
-          "The first version plays 8 notes in any of 7 modes and 12 keys, three octaves up or down from middle C, on 4 instruments in Reason. Next, we want a wireless version."
+        { heading: "Result", body: [
+          "The Hadouken plays 8 notes in any of 7 modes and 12 keys, three octaves up or down from middle C, on 4 instruments in Reason."
         ]}
       ],
       gallery: [
