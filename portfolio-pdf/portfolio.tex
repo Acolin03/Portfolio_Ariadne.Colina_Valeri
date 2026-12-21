@@ -118,7 +118,7 @@
 \newcommand{\projectside}[8]{%
   \projecthead{#1}{#2}{#3}
   \vspace{0.15in}
-  \begin{minipage}[c]{0.34\textwidth}\raggedright\fontsize{12}{17}\selectfont #4\end{minipage}\hfill
+  \begin{minipage}[c]{0.34\textwidth}\raggedright\fontsize{11}{15.5}\selectfont #4\end{minipage}\hfill
   \begin{minipage}[c]{0.63\textwidth}\twopics{#5}{#6}{#7}{#8}\end{minipage}
 }
 
@@ -223,7 +223,7 @@
   {Junior Design \textbar{} Sept. 2026 to Dec. 2026}
   {\system{Team command (with our key)\ar ESP32 state machine\ar IR obstacle check + color lane check + sound level\ar motors}{The robot drives itself, so every move depends on things it can trust.}
    \approach{Commands only count if they carry our team key, and a 7-state state machine decides what the robot does. For obstacles, an IR LED shines forward and a sensor measures what bounces back. Reading once with the LED on and once with it off, then subtracting, takes out the room light. It stops only when the reading rises 6 standard deviations above normal (6 times its usual jumping around). For the lane, colored LEDs light the track, and the reflections tell black, yellow, red and blue apart.}
-   \outcome{The robot follows the lane on the solo track, stops for obstacles and takes only our team's commands. For Go Beyond, sound sets its speed: loud makes it speed up and soft makes it slow down.}\par\vspace{6pt}Unfortunately, the final chassis (the ladybug body) and the custom PCB were not used because of time constraints.}
+   \outcome{It follows the lane, stops for obstacles and takes only our team's commands. For Go Beyond, loud sound speeds it up and soft sound slows it down.}\par\vspace{6pt}Unfortunately, the final chassis (the ladybug body) and the custom PCB were not used because of time constraints.}
   {robot-track.jpg}{The robot following the lane on the solo track}
   {robot-route.jpg}{The solo track route: the robot makes moves 1 to 7 in order}
 
