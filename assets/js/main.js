@@ -81,7 +81,8 @@
     $("hero-email").href = `mailto:${S.email}`;
 
     const card = (p) => `
-      <a class="card reveal" data-fields="${esc((p.fields || []).join("|"))}" href="project.html?id=${encodeURIComponent(p.id)}">
+      <a class="card reveal${p.cover ? "" : " no-pic"}" data-fields="${esc((p.fields || []).join("|"))}" href="project.html?id=${encodeURIComponent(p.id)}">
+        ${p.fields && p.fields[0] ? `<span class="field-tab">${esc(p.fields[0])}</span>` : ""}
         ${p.cover ? `<div class="card-img" data-media>
           <img src="${imgPath(p, p.cover)}" alt="${esc(p.title)}" loading="lazy" onerror="__imgMissing(this)">
         </div>` : ""}
@@ -186,10 +187,10 @@
             : `<a href="${src}" target="_blank" rel="noopener"><img src="${src}" alt="${esc(g.caption || p.title)}" loading="lazy" onerror="__imgMissing(this)"></a>`;
         return `<figure data-media${g.wide ? ` class="wide"` : ""}>${media}${caption(g)}</figure>`;
       })
-      // pair: true puts an image beside the next one, both the same height.
+      // pair: true puts an image or a Short beside the next one, both the same height.
       .map((html, i, all) => {
         if (p.gallery[i].pair && all[i + 1] !== undefined) {
-          const sized = (h) => h.replace("<img ", `<img onload="this.closest('figure').style.flex=this.naturalWidth/this.naturalHeight+' 1 0'" `);
+          const sized = (h) => h.replace("<img ", `<img onload="this.closest('figure').style.flex=this.naturalWidth/this.naturalHeight+' 1 0'" `).replace(`<figure class="tall">`, `<figure class="tall" style="flex:0.5625 1 0">`);
           const pairHtml = `<div class="duo">${sized(html)}${sized(all[i + 1])}</div>`;
           all[i + 1] = "";
           return pairHtml;

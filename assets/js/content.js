@@ -116,7 +116,7 @@ const SITE = {
                { type: "youtube", id: "VIDEO_ID", caption: "..." }
                and add vertical: true if it is a Short.
                Add half: true to put a video beside the next picture.
-               Add wide: true to give an image the full row, or pair: true
+               Add wide: true to give an image the full row, or pair: true (Shorts too)
                to put it beside the next image at the same height.
      links:    buttons under the project's title (code, report, poster)
      ------------------------------------------------------------------- */
@@ -198,7 +198,8 @@ const SITE = {
         ]}
       ],
       gallery: [
-        { type: "image", src: "gloves.jpg", wide: true, caption: "Wearing the hand sensors: bending a finger plays its note." },
+        { type: "youtube", id: "tknUH_9lZ6U", vertical: true, pair: true, caption: "Demonstration: playing the Hadouken with the hands and feet." },
+        { type: "image", src: "gloves.jpg", caption: "Wearing the hand sensors: bending a finger plays its note." },
         { type: "image", src: "hand-sensors.jpg", pair: true, caption: "The hand sensors on their own: a bend sensor on each finger." },
         { type: "image", src: "footboard-top.jpg", caption: "The footboard from above: 3 sliders, 7 buttons and the screen." },
         { type: "image", src: "sketch.jpg", wide: true, caption: "Our sketch of the player, zooming in on the hand sensors and the footboard." },
