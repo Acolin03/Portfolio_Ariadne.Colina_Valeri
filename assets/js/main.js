@@ -23,23 +23,6 @@
     file.startsWith("youtube:") ? `https://img.youtube.com/vi/${file.slice(8)}/hqdefault.jpg` : `assets/img/projects/${p.id}/${file}`;
   const list = (items, sep) => items.filter(keep).map(txt).join(sep);
   const badge = (p) => (p.status ? `<span class="badge">${esc(p.status)}</span>` : "");
-  const catOf = (p) => (S.categories || []).find((c) => c.name === p.category);
-
-  // Small hand-drawn doodles, one per category (like the Project Notes doc).
-  // The "wobble" filter roughens the lines so they look drawn with a pen.
-  const DOODLES = {
-    antenna: '<path d="M20 34 L20 16 M14 34 L20 22 L26 34 M15 34 L25 34"/><circle cx="20" cy="13" r="2.6"/><path d="M13 8 Q9.5 13 13 18 M27 8 Q30.5 13 27 18 M9 5 Q3.5 13 9 21 M31 5 Q36.5 13 31 21"/>',
-    wave: '<path d="M4 22 Q9 6 14 20 T24 20 T36 14"/>',
-    notes: '<path d="M14 30 L14 9 L30 6 L30 26"/><ellipse cx="10.5" cy="30" rx="4" ry="3"/><ellipse cx="26.5" cy="26" rx="4" ry="3"/><path d="M14 14 L30 11"/>',
-    network: '<circle cx="8" cy="12" r="3"/><circle cx="8" cy="28" r="3"/><circle cx="20" cy="8" r="3"/><circle cx="20" cy="20" r="3"/><circle cx="20" cy="32" r="3"/><circle cx="32" cy="20" r="3"/><path d="M11 12 L17 8 M11 12 L17 20 M11 28 L17 20 M11 28 L17 32 M23 8 L29 20 M23 20 L29 20 M23 32 L29 20"/>',
-    phone: '<rect x="12" y="5" width="16" height="30" rx="3.5"/><path d="M18 31 L22 31 M16 9 L24 9"/><path d="M16 15 L24 15 M16 19 L22 19 M16 23 L23 23" opacity=".6"/>'
-  };
-  const doodle = (name, color) =>
-    `<svg class="doodle" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" filter="url(#wobble)">${DOODLES[name] || ""}</g><path d="M34 4 l1 3 3 1 -3 1 -1 3 -1 -3 -3 -1 3 -1z" fill="#cdbbe6"/></svg>`;
-  // The lilac-to-sea-green squiggle with a tiny star at each end, as under the notes' title.
-  const SQUIGGLE = `<svg class="squiggle" viewBox="0 0 260 18" aria-hidden="true"><path d="M12 9 q10 -8 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0" fill="none" stroke="url(#sq)" stroke-width="2.4" stroke-linecap="round"/><path d="M4 9 l1 -3 1 3 3 1 -3 1 -1 3 -1 -3 -3 -1z" fill="#cdbbe6"/><path d="M254 9 l1 -3 1 3 3 1 -3 1 -1 3 -1 -3 -3 -1z" fill="#a8d6c3"/></svg>`;
-  document.body.insertAdjacentHTML("afterbegin", '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="sq" x1="0" x2="1"><stop offset="0" stop-color="#cdbbe6"/><stop offset=".5" stop-color="#b9b3e3"/><stop offset="1" stop-color="#a8d6c3"/></linearGradient></defs><filter id="wobble"><feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="1.6"/></filter></svg>');
-  document.querySelectorAll(".section-head h2").forEach((h) => h.insertAdjacentHTML("afterend", SQUIGGLE));
 
   // Missing image: dashed box in draft mode, removed on the live site.
   window.__imgMissing = function (el) {
@@ -91,34 +74,46 @@
     document.title = `${S.name} | ${S.title}`;
     $("hero-kicker").textContent = `${S.title} · ${S.school} · May 2028`;
     $("hero-name").textContent = S.name;
-    $("hero-name").insertAdjacentHTML("afterend", SQUIGGLE);
     $("hero-tagline").innerHTML = keep(S.tagline) ? txt(S.tagline) : "";
     $("hero-tagline").hidden = !keep(S.tagline);
     if (S.photo) $("hero-photo").innerHTML = `<img src="${esc(S.photo)}" alt="${esc(S.name)}" onerror="this.parentNode.remove()">`;
     $("hero-seeking").textContent = S.contactNote || "";
+    $("hero-email").href = `mailto:${S.email}`;
 
-    // Projects: one colored block per category, like the contents page of the Project Notes doc.
-    const shown = S.projects.filter((p) => p.featured);
-    const row = (p, c) => `
-      <a class="row" href="project.html?id=${encodeURIComponent(p.id)}" style="--cat-tint:${c.tint}; --cat-ink:${c.ink}">
-        ${p.cover ? `<span class="row-pic" data-media><img src="${imgPath(p, p.cover)}" alt="" loading="lazy" onerror="__imgMissing(this)"></span>` : ""}
-        <span class="row-main">
-          <span class="row-title">${esc(p.title)}</span>
-          <span class="row-sum">${keep(p.summary) ? txt(p.summary) : ""}</span>
-        </span>
-        <span class="row-side">${p.status ? `<span class="badge">${esc(p.status)}</span>` : ""}<span class="row-date">${keep(p.date) ? txt(p.date) : ""}</span></span>
+    const card = (p) => `
+      <a class="card reveal" data-fields="${esc((p.fields || []).join("|"))}" href="project.html?id=${encodeURIComponent(p.id)}">
+        ${p.cover ? `<div class="card-img" data-media>
+          <img src="${imgPath(p, p.cover)}" alt="${esc(p.title)}" loading="lazy" onerror="__imgMissing(this)">
+        </div>` : ""}
+        <div class="card-body">
+          <p class="card-meta">${badge(p)}${keep(p.course) ? `<span class="tag">${txt(p.course)}</span>` : ""}</p>
+          <h3>${esc(p.title)}</h3>
+          ${keep(p.date) ? `<p class="card-date">${txt(p.date)}</p>` : ""}
+          <p>${keep(p.summary) ? txt(p.summary) : ""}</p>
+          ${keep(p.result) ? `<p class="card-result">${txt(p.result)}</p>` : ""}
+          <p class="card-foot"><b>View Project</b></p>
+        </div>
       </a>`;
-    $("project-grid").innerHTML =
-      (S.categories || [])
-        .map((c) => {
-          const ps = shown.filter((p) => p.category === c.name);
-          if (!ps.length) return "";
-          return `<div class="cat reveal">
-            <div class="cat-chip" style="background:${c.fill}; color:${c.ink}">${doodle(c.doodle, c.ink)}<span class="hand">${esc(c.name)}</span></div>
-            <div class="cat-rows">${ps.map((p) => row(p, c)).join("")}</div>
-          </div>`;
-        })
-        .join("");
+    const shown = S.projects.filter((p) => p.featured);
+    const building = shown.filter((p) => p.status);
+    $("progress-grid").innerHTML = building.map(card).join("");
+    $("progress-block").hidden = !building.length;
+    const done = shown.filter((p) => !p.status);
+    $("project-grid").innerHTML = done.map(card).join("");
+
+    // Filter buttons, one per field that a finished project belongs to.
+    const fields = [...new Set(done.flatMap((p) => p.fields || []))];
+    $("project-filters").innerHTML = ["All", ...fields].map((f, i) => `<button type="button" class="${i ? "" : "on"}" data-field="${esc(f)}">${esc(f)}</button>`).join("");
+    $("project-filters").hidden = fields.length < 2;
+    $("project-filters").addEventListener("click", (e) => {
+      const b = e.target.closest("button");
+      if (!b) return;
+      $("project-filters").querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === b));
+      $("project-grid").querySelectorAll(".card").forEach((c) => {
+        c.hidden = b.dataset.field !== "All" && !c.dataset.fields.split("|").includes(b.dataset.field);
+        if (!c.hidden) c.classList.add("in-view");
+      });
+    });
 
     const job = (e) => {
       const pts = e.points.filter(keep);
@@ -145,13 +140,7 @@
       ["Interests", (S.interests || []).map(esc).join(", ")],
       ...Object.entries(S.skills).map(([group, items]) => [group, list(items, ", ")])
     ].filter(([, text]) => text);
-    const shades = S.categories || [];
-    $("about-facts").innerHTML = facts
-      .map(([label, text], i) => {
-        const c = shades[i % shades.length] || {};
-        return `<div class="fact reveal"><h3 class="hand" style="background:${c.fill}; color:${c.ink}">${esc(label)}</h3><p style="background:${c.tint}">${text}</p></div>`;
-      })
-      .join("");
+    $("about-facts").innerHTML = facts.map(([label, text]) => `<div class="fact reveal"><h3>${esc(label)}</h3><p>${text}</p></div>`).join("");
 
     if (S.contactLine) $("contact-note").textContent = S.contactLine;
     else $("contact-note").remove();
@@ -165,8 +154,8 @@
     $("contact-links").innerHTML = ways
       .map(([label, text, url]) =>
         url
-          ? `<a class="way" href="${esc(url)}" target="_blank" rel="noopener"><span>${label}</span><b>${esc(text)}</b></a>`
-          : `<div class="way"><span>${label}</span><b>${esc(text)}</b></div>`
+          ? `<a class="way" href="${esc(url)}" target="_blank" rel="noopener"><span>${label}</span>${esc(text)}</a>`
+          : `<div class="way"><span>${label}</span>${esc(text)}</div>`
       )
       .join("");
   }
@@ -223,12 +212,8 @@
     const links = p.links.filter((l) => l.url && (l.url !== "TODO" || DRAFT));
     const cover = p.cover && !sections.some((s) => s.image) ? `<div class="gallery"><figure class="wide" data-media><img src="${imgPath(p, p.cover)}" alt="${esc(p.title)}" onerror="__imgMissing(this)"></figure></div>` : "";
 
-    const c = catOf(p) || {};
-    if (c.ink) $("project").style.cssText = `--cat-ink:${c.ink}; --cat-tint:${c.tint}; --cat-fill:${c.fill}`;
     $("project").innerHTML = `
-      <a class="back" href="index.html#projects">↑ Back to projects</a>
       <div class="project-head">
-        ${c.name ? `<p class="cat-label hand">${doodle(c.doodle, c.ink)}${esc(c.name)}</p>` : ""}
         <p class="eyebrow">${badge(p)}${[p.course, p.date].filter(keep).map(txt).join(" · ")}</p>
         <h1>${esc(p.title)}</h1>
         ${keep(p.summary) ? `<p class="lead">${txt(p.summary)}</p>` : ""}
@@ -254,6 +239,28 @@
     window.addEventListener("hashchange", showTab);
     showTab();
   }
+
+  // The few drifting stars behind every page. Each entry: [top, side, size, look].
+  // A look of "✦" or "✧" is a star (size in rem); a color name is a dot or diamond (size in px).
+  const BITS = [
+    ["14%", "left:3%", 1.1, "✧"], ["52%", "left:1.5%", 1, "✦"], ["86%", "left:4%", 12, "sea"],
+    ["20%", "right:3%", 1.2, "✦"], ["46%", "right:2%", 12, "lilac"], ["78%", "right:3%", 1, "✧"]
+  ];
+  const HERO_BITS = [
+    ["6%", "left:6%", 26, "mist"], ["16%", "left:15%", 16, "blue"], ["3%", "left:23%", 14, "lilac"],
+    ["36%", "left:4%", 34, "mist"], ["82%", "left:11%", 20, "lilac"], ["8%", "right:7%", 30, "mist"],
+    ["28%", "right:24%", 18, "blue", true], ["46%", "right:9%", 16, "mist"], ["86%", "right:19%", 24, "sea"],
+    ["5%", "left:19%", 1.4, "✧"], ["11%", "right:27%", 1.8, "✦"], ["74%", "left:7%", 1.2, "✦"],
+    ["90%", "right:31%", 1.3, "✧"], ["42%", "left:1%", 1.1, "✧"], ["60%", "right:22%", 1.2, "✦"]
+  ];
+  const starColors = ["blue", "lilac-deep", "sea-deep"];
+  const bit = ([top, side, size, look, diamond], i) => {
+    const when = `animation-delay:${((i * 0.45) % 3).toFixed(2)}s; animation-duration:${4.4 + (i % 4) * 0.4}s`;
+    return look.length === 1
+      ? `<i class="float star" style="top:${top}; ${side}; font-size:${size}rem; color:var(--${starColors[i % 3]}); ${when}">${look}</i>`
+      : `<i class="float${diamond ? " diamond" : ""}" style="top:${top}; ${side}; width:${size}px; height:${size}px; background:var(--${look}); ${when}"></i>`;
+  };
+  document.body.insertAdjacentHTML("afterbegin", `<div class="sky-bits" aria-hidden="true">${BITS.map(bit).join("")}</div>`);
 
   reveal();
 })();
