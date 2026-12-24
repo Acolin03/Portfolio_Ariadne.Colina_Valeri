@@ -138,12 +138,11 @@ section.about{padding-top:8px;}
 /* ===================== Project cards ===================== */
 /* Each field has its own pastel, on its filter button and on its cards.
    A new field in content.js needs a line here; without one it stays blue. */
-[data-field="Embedded Systems"], .card[data-fields^="Embedded Systems"]{--field:#c6e6da; --field-ink:#2e6c58;}
-[data-field="Signal Processing"], .card[data-fields^="Signal Processing"]{--field:#d3dcf2; --field-ink:#465d96;}
-[data-field="Instrument Design"], .card[data-fields^="Instrument Design"]{--field:#f4d9cd; --field-ink:#8d4f37;}
-[data-field="Machine Learning"], .card[data-fields^="Machine Learning"]{--field:#e1d6f2; --field-ink:#625290;}
-[data-field="Software"], .card[data-fields^="Software"]{--field:#f3e6bf; --field-ink:#7e611b;}
-[data-field="Digital Design"], .card[data-fields^="Digital Design"]{--field:#f2d3df; --field-ink:#8e4564;}
+[data-field="Sensing"], .card[data-fields^="Sensing"]{--field:#c6e6da; --field-ink:#2e6c58;}
+[data-field="Filtering"], .card[data-fields^="Filtering"]{--field:#d3dcf2; --field-ink:#465d96;}
+[data-field="Sound"], .card[data-fields^="Sound"]{--field:#f4d9cd; --field-ink:#8d4f37;}
+[data-field="Optimizing"], .card[data-fields^="Optimizing"]{--field:#e1d6f2; --field-ink:#625290;}
+[data-field="Apps"], .card[data-fields^="Apps"]{--field:#f3e6bf; --field-ink:#7e611b;}
 /* Filter buttons above the finished projects. */
 .filters{display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin:-6px 0 30px;}
 .filters button{font:600 0.9rem var(--display); color:var(--field-ink, var(--ink)); background:var(--field, var(--card)); border:1px solid var(--field, var(--line)); border-radius:999px; padding:8px 18px; cursor:pointer; transition:background 0.15s ease, color 0.15s ease, border-color 0.15s ease;}

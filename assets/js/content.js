@@ -102,9 +102,8 @@ const SITE = {
      featured: true = shown on the Projects tab
      status:   add status: "In progress" for something you are still building.
                It goes in the "Current Projects" group at the top.
-     fields:   the filter buttons on the Projects tab this project appears
-               under (Embedded Systems, Signal Processing, Machine Learning,
-               Digital Design, Software, Instrument Design)
+     fields:   the category on the Projects tab, same as in Project Notes
+               (Sensing, Filtering, Sound, Optimizing), plus Apps
      cover:    main image, inside assets/img/projects/<id>/ (leave "" for none)
                or "youtube:VIDEO_ID" to use a YouTube video's thumbnail
      sections: the story of the project, in order. Each has a heading
@@ -125,7 +124,7 @@ const SITE = {
       id: "slam-robot",
       featured: true,
       title: "Autonomous ESP32 Robot",
-      fields: ["Embedded Systems"],
+      fields: ["Sensing"],
       course: "Junior Design",
       date: "Sept. 2026 to Dec. 2026",
       summary: "An autonomous robot that follows a colored lane, avoids obstacles using IR and color sensing, and changes speed with sound.",
@@ -164,7 +163,7 @@ const SITE = {
       id: "midi-instrument",
       featured: true,
       title: "Hadouken MIDI Instrument",
-      fields: ["Instrument Design"],
+      fields: ["Sensing"],
       course: "Electronic Musical Instrument Design",
       date: "Fall 2026",
       summary: "A gesture-controlled instrument played with the hands and feet, built by a team of four. I built the Max patch and the Reason instruments it plays.",
@@ -213,7 +212,7 @@ const SITE = {
       status: "In progress",
       featured: true,
       title: "Cova",
-      fields: ["Signal Processing"],
+      fields: ["Apps"],
       course: "Personal project",
       date: "Oct. 2026 to Present",
       summary: "A phone app that measures which colors suit you, so you stop guessing what to wear.",
@@ -237,7 +236,7 @@ const SITE = {
       id: "astrolabe",
       featured: true,
       title: "Astrolabe App",
-      fields: ["Software"],
+      fields: ["Apps"],
       course: "Personal project",
       date: "Aug. 2026 to Dec. 2026",
       summary: "An app I built to stay organized without spending more time planning than doing.",
@@ -273,7 +272,7 @@ const SITE = {
       id: "uav-control",
       featured: true,
       title: "UAV Pitch Control and RF Signal Restoration",
-      fields: ["Signal Processing"],
+      fields: ["Filtering"],
       course: "Linear Systems",
       date: "Jan. 2026 to May 2026",
       summary: "A PID controller that keeps a UAV level in pitch, paired with a Wiener filter that restores the RF signals it collects.",
@@ -315,7 +314,7 @@ const SITE = {
       id: "dj-board",
       featured: true,
       title: "DJ Board on an STM32 (Audio Recorder and Effects Processor)",
-      fields: ["Embedded Systems", "Signal Processing"],
+      fields: ["Sound"],
       course: "Embedded Systems",
       date: "Jan. 2026 to May 2026",
       summary: "A real-time audio effects board that records sound and lets users remix it with seven effects, using only on-chip memory.",
@@ -356,7 +355,7 @@ const SITE = {
       id: "ml-research",
       featured: true,
       title: "CTGAN Design Discovery for RRAM",
-      fields: ["Machine Learning"],
+      fields: ["Optimizing"],
       course: "Tufts Emerging Circuits and Systems Lab",
       date: "Sept. 2025 to April 2026",
       summary: "Testing whether a more aggressive AI model could find better RRAM memory designs without inventing ones that cannot physically exist.",
@@ -391,7 +390,7 @@ const SITE = {
       id: "fpga-synth",
       featured: true,
       title: "FPGA Audio Synthesizer",
-      fields: ["Digital Design"],
+      fields: ["Sound"],
       course: "Digital Logic Circuits",
       date: "Sept. 2025 to Dec. 2025",
       summary: "An 8-octave synthesizer (16Hz to 8kHz) written in SystemVerilog for a MIDI keyboard.",
@@ -437,7 +436,7 @@ const SITE = {
       id: "traffic-light",
       featured: true,
       title: "Smart Traffic Light",
-      fields: ["Embedded Systems"],
+      fields: ["Sensing"],
       course: "Circuits and Electronics",
       date: "Fall 2025",
       summary: "A traffic light that counts the cars passing it and adjusts how long its red and green lights last.",

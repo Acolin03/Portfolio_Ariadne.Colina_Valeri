@@ -103,7 +103,9 @@
     $("project-grid").innerHTML = done.map(card).join("");
 
     // Filter buttons, one per field that a finished project belongs to.
-    const fields = [...new Set(done.flatMap((p) => p.fields || []))];
+    const order = ["Sensing", "Filtering", "Sound", "Optimizing", "Apps"]; // same order as Project Notes
+    const rank = (f) => (order.indexOf(f) + 1) || order.length + 1;
+    const fields = [...new Set(done.flatMap((p) => p.fields || []))].sort((a, b) => rank(a) - rank(b));
     $("project-filters").innerHTML = ["All", ...fields].map((f, i) => `<button type="button" class="${i ? "" : "on"}" data-field="${esc(f)}">${esc(f)}</button>`).join("");
     $("project-filters").hidden = fields.length < 2;
     $("project-filters").addEventListener("click", (e) => {
